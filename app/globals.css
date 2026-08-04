@@ -1,26 +1,111 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * ธีมสีและ typography ของเว็บไซต์
+ * แปลงมาจากไฟล์ DESIGN.md ของเทมเพลต (Academic Heritage)
+ * ใช้ไวยากรณ์ @theme ของ Tailwind CSS v4 แทนการตั้งค่าใน tailwind.config.js แบบเดิม
+ * ตัวแปรที่ประกาศในนี้จะกลายเป็น utility class อัตโนมัติ เช่น
+ *   --color-primary  -> bg-primary, text-primary, border-primary
+ *   --font-body-md   -> font-body-md
+ *   --spacing-gutter -> px-gutter, gap-gutter ฯลฯ
+ */
+@theme {
+  /* ----- สี (Colors) ----- */
+  /* สีหลักของแบรนด์ = สีเขียว มจพ. ใช้กับปุ่มหลัก/navbar/ลิงก์ที่ active */
+  --color-primary: #00502d;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #006b3e;
+  --color-on-primary-container: #91e9b0;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* สีรอง = สีทอง/เหลือง จากตราสัญลักษณ์มหาวิทยาลัย ใช้เน้นจุดสำคัญ */
+  --color-secondary: #725c00;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #fed000;
+  --color-on-secondary-container: #6f5900;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* สีที่สาม ใช้ในจุดที่ต้องการความโดดเด่นรอง เช่น badge */
+  --color-tertiary: #792b32;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #974248;
+  --color-on-tertiary-container: #ffc9ca;
+
+  /* สีพื้นหลัง/พื้นผิว (surface) แต่ละระดับความเข้ม */
+  --color-background: #f9f9fc;
+  --color-on-background: #1a1c1e;
+  --color-surface: #f9f9fc;
+  --color-surface-dim: #dadadc;
+  --color-surface-bright: #f9f9fc;
+  --color-surface-subtle: #f8f9fa;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f3f3f6;
+  --color-surface-container: #eeeef0;
+  --color-surface-container-high: #e8e8ea;
+  --color-surface-container-highest: #e2e2e5;
+  --color-surface-variant: #e2e2e5;
+  --color-on-surface: #1a1c1e;
+  --color-on-surface-variant: #3f4941;
+  --color-inverse-surface: #2f3133;
+  --color-inverse-on-surface: #f0f0f3;
+  --color-inverse-primary: #81d9a1;
+
+  /* เส้นขอบ */
+  --color-outline: #6f7a70;
+  --color-outline-variant: #bec9be;
+  --color-border-light: #e9ebec;
+
+  /* สีแจ้งเตือน/สถานะ */
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+  --color-success-green: #28a745;
+
+  /* สีแดง มจพ. เก็บไว้ใช้เฉพาะจุดที่ต้องการอ้างอิงสีตามประเพณีของมหาวิทยาลัย */
+  --color-kmuntb-red: #de2e15;
+
+  /* ----- ตัวอักษร (Typography) ----- */
+  /* Be Vietnam Pro รองรับ Latin, Sarabun รองรับภาษาไทยได้สวยงามกว่า
+     ใช้ CSS variable ที่ประกาศไว้ใน layout.js ผ่าน next/font */
+  --font-heading: var(--font-be-vietnam-pro), var(--font-sarabun), sans-serif;
+  --font-body: var(--font-sarabun), var(--font-be-vietnam-pro), sans-serif;
+
+  /* ----- ระยะห่าง (Spacing) ----- อ้างอิงจาก spacing scale ในเทมเพลต */
+  --spacing-unit: 8px;
+  --spacing-gutter: 24px;
+  --spacing-margin-mobile: 16px;
+  --spacing-stack-sm: 12px;
+  --spacing-stack-md: 24px;
+  --spacing-stack-lg: 48px;
+  --spacing-section-padding: 80px;
+  --container-max-width: 1280px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-background);
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+  scroll-behavior: smooth;
+}
+
+/* ตั้งค่าเริ่มต้นของไอคอน Material Symbols ให้เป็นเส้น (outline) น้ำหนักปกติ */
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+/*
+ * เลย์เอาต์แบบ "bento grid" สำหรับโซนข่าว: การ์ดข่าวเด่น 1 ใบ (ใหญ่ 2x2)
+ * และการ์ดข่าวย่อยอีก 2 ใบ วางเรียงข้าง ๆ กัน — จัดด้วย CSS grid ปกติ
+ * เพราะ Tailwind ไม่มี utility สำหรับ grid ที่ไม่สม่ำเสมอแบบนี้ให้ใช้ตรง ๆ
+ */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, minmax(200px, auto));
+  gap: 24px;
+}
+@media (max-width: 768px) {
+  .bento-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
 }
