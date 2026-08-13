@@ -70,12 +70,12 @@ export default function Navbar() {
           >
             search
           </button>
-          <button
-            type="button"
+          <Link
+            href="/admin"
             className="bg-primary text-on-primary px-6 py-2 rounded-lg font-label-md text-sm hover:bg-primary-container transition-all active:scale-95"
           >
             เข้าสู่ระบบ
-          </button>
+          </Link>
           <button
             type="button"
             aria-label="เปิดเมนู"

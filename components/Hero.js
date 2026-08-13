@@ -25,7 +25,7 @@ export default function Hero() {
             FTE ALUMNI KMUTNB
           </span>
           <h1 className="font-heading text-4xl md:text-5xl font-bold mb-6 leading-tight">
-            ยินดีต้อนรับสู่สมาคมศิษย์เก่าคณะครุศาสตร์อุตสาหกรรม มจพ.
+            ยินดีต้อนรับสู่สมาคมศิษย์เก่าครุศาสตร์อุตสาหกรรม มจพ.
           </h1>
           <p className="font-body text-lg mb-10 opacity-90">
             เชื่อมต่อสัมพันธ์ สร้างสรรค์ปัญญา พัฒนาเทคโนโลยี

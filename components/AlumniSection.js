@@ -1,5 +1,6 @@
+import Image from "next/image";
 import PlaceholderImage from "@/components/PlaceholderImage";
-import { OUTSTANDING_ALUMNI } from "@/data/alumni";
+import { query } from "@/lib/db";
 
 // การ์ดแสดงศิษย์เก่าดีเด่นแต่ละคน: รูปวงกลม + วงแหวนสีเขียวที่โผล่ตอน hover
 function AlumniCard({ alumnus }) {
@@ -9,8 +10,16 @@ function AlumniCard({ alumnus }) {
         {/* วงแหวนสีเขียวด้านหลังรูป แสดงเฉพาะตอน hover */}
         <div className="absolute inset-0 bg-primary rounded-full scale-105 opacity-0 group-hover:opacity-100 transition-all duration-500" />
         <div className="relative w-full h-full rounded-full border-4 border-white shadow-xl overflow-hidden z-10">
-          {/* TODO: แทนที่ด้วย <Image src="..." alt="..." fill /> เมื่อมีรูปศิษย์เก่าจริง */}
-          <PlaceholderImage label="รูปประจำตัว" rounded />
+          {alumnus.image_path ? (
+            <Image
+              src={alumnus.image_path}
+              alt={alumnus.name}
+              fill
+              className="object-cover"
+            />
+          ) : (
+            <PlaceholderImage label="รูปประจำตัว" rounded />
+          )}
         </div>
       </div>
       <h4 className="font-heading text-xl text-on-surface group-hover:text-primary transition-colors font-semibold">
@@ -24,7 +33,13 @@ function AlumniCard({ alumnus }) {
 
 // ส่วน "ศิษย์เก่าดีเด่น" — แสดงการ์ดศิษย์เก่า 3 คนเรียงเป็นกริด
 // พื้นหลังใช้สี surface-subtle เพื่อแบ่งขอบเขตกับ section ข่าวด้านบน
-export default function AlumniSection() {
+export default async function AlumniSection() {
+  const alumni = await query(
+    "SELECT * FROM notable_alumni ORDER BY sort_order ASC, id DESC LIMIT 3"
+  );
+
+  if (alumni.length === 0) return null;
+
   return (
     <section className="bg-surface-subtle py-section-padding">
       <div className="px-gutter max-w-[1280px] mx-auto">
@@ -38,18 +53,18 @@ export default function AlumniSection() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-          {OUTSTANDING_ALUMNI.map((alumnus) => (
+          {alumni.map((alumnus) => (
             <AlumniCard key={alumnus.id} alumnus={alumnus} />
           ))}
         </div>
 
         <div className="mt-16 text-center">
-          <button
-            type="button"
-            className="bg-primary/5 text-primary border border-primary/20 px-8 py-3 rounded-full font-label-md text-sm hover:bg-primary/10 transition-all"
+          <a
+            href="/notable-alumni"
+            className="inline-block bg-primary/5 text-primary border border-primary/20 px-8 py-3 rounded-full font-label-md text-sm hover:bg-primary/10 transition-all"
           >
             ทำเนียบศิษย์เก่าดีเด่นทั้งหมด
-          </button>
+          </a>
         </div>
       </div>
     </section>
