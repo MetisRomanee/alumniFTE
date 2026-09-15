@@ -27,7 +27,7 @@ function FeaturedNewsCard({ item }) {
         <div className="flex items-center gap-4 text-xs opacity-70">
           <span className="flex items-center gap-1">
             <span className="material-symbols-outlined text-sm">calendar_today</span>
-            {new Date(item.published_date).toLocaleDateString("th-TH")}
+            {new Date(item.item_date).toLocaleDateString("th-TH")}
           </span>
           <span className="flex items-center gap-1">
             <span className="material-symbols-outlined text-sm">visibility</span>
@@ -66,7 +66,7 @@ function NewsCard({ item }) {
           {item.excerpt}
         </p>
         <span className="text-xs text-outline">
-          {new Date(item.published_date).toLocaleDateString("th-TH")}
+          {item.item_date ? new Date(item.item_date).toLocaleDateString("th-TH") : ""}
         </span>
       </div>
     </div>
@@ -77,7 +77,7 @@ function NewsCard({ item }) {
 // ข่าวที่ featured=1 (หรือข่าวล่าสุดถ้าไม่มีข่าวไหนตั้งค่า featured) = การ์ดใหญ่เด่น, ที่เหลือ = การ์ดย่อย
 export default async function NewsSection() {
   const items = await query(
-    "SELECT * FROM news ORDER BY featured DESC, sort_order ASC, id DESC LIMIT 4"
+    "SELECT * FROM contents WHERE type = 'news' ORDER BY featured DESC, sort_order ASC, id DESC LIMIT 4"
   );
 
   if (items.length === 0) return null;

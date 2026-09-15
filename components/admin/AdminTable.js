@@ -1,7 +1,7 @@
 import Link from "next/link";
 import DeleteButton from "@/components/admin/DeleteButton";
 
-// ตารางรายการแอดมินแบบ generic — ใช้ร่วมกันทุก entity ที่เป็น list (news, notable_alumni, events, info_systems)
+// ตารางรายการแอดมินแบบ generic — ใช้ร่วมกันทุก entity ที่เป็น list (news, notable_alumni, events, scholarships)
 export default function AdminTable({ columns, rows, entity, deleteAction }) {
   return (
     <div className="bg-white border border-border-light rounded-2xl overflow-hidden">

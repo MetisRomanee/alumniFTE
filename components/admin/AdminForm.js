@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import Link from "next/link";
 import ImageField from "@/components/admin/ImageField";
 
@@ -12,6 +12,11 @@ const initialState = { error: null };
 // ใช้ useActionState แทน action ตรงๆ เพื่อไม่ให้ redirect เวลา error — ถ้า Server Action
 // คืน { error } (ไม่ redirect) ฟอร์มจะ re-render อยู่หน้าเดิมโดยไม่โหลดหน้าใหม่ ข้อมูลที่แอดมินพิมพ์ไว้
 // ในช่อง input ที่เป็น uncontrolled (defaultValue) จึงไม่หายไปไหน
+//
+// field.typeFilter (array ของค่า) — ถ้ามี ฟิลด์นั้นจะโชว์เฉพาะตอนค่าของฟิลด์ name="type" (ถ้ามี)
+// ตรงกับรายการนี้เท่านั้น ใช้กับฟอร์มเนื้อหารวม (ข่าว/กิจกรรม/ทุน) ที่ผู้ใช้เลือกประเภทแล้วเห็นเฉพาะฟิลด์ที่เกี่ยวข้อง
+// field.requiredForTypes — ถ้ามี ฟิลด์นั้นจะเป็น required (บังคับกรอกฝั่ง browser) เฉพาะตอน type ตรงกับรายการนี้
+// field.labelByType — ถ้ามี ใช้ label ที่ตรงกับ type ปัจจุบันแทน field.label เฉย ๆ (เช่น "วันที่" ที่ความหมายต่างกันตามประเภท)
 export default function AdminForm({
   fields,
   action,
@@ -20,6 +25,13 @@ export default function AdminForm({
   cancelHref = "/admin",
 }) {
   const [state, formAction, pending] = useActionState(action, initialState);
+  const typeField = fields.find((f) => f.name === "type");
+  const [selectedType, setSelectedType] = useState(
+    values.type ?? typeField?.options?.[0]?.value
+  );
+  const visibleFields = fields.filter(
+    (f) => !f.typeFilter || f.typeFilter.includes(selectedType)
+  );
 
   return (
     <form
@@ -33,21 +45,42 @@ export default function AdminForm({
         </div>
       )}
 
-      {fields.map((field) => (
+      {visibleFields.map((field) => {
+        const label = field.labelByType?.[selectedType] ?? field.label;
+        const required = field.requiredForTypes
+          ? field.requiredForTypes.includes(selectedType)
+          : field.required;
+
+        return (
         <div key={field.name}>
           <label
             htmlFor={field.name}
             className="block text-sm font-bold text-on-surface mb-1.5"
           >
-            {field.label}
-            {field.required && <span className="text-error"> *</span>}
+            {label}
+            {required && <span className="text-error"> *</span>}
           </label>
 
-          {field.type === "textarea" ? (
+          {field.type === "select" ? (
+            <select
+              id={field.name}
+              name={field.name}
+              required={required}
+              defaultValue={values[field.name] ?? field.options?.[0]?.value}
+              onChange={field.name === "type" ? (e) => setSelectedType(e.target.value) : undefined}
+              className="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary bg-white"
+            >
+              {field.options.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+          ) : field.type === "textarea" ? (
             <textarea
               id={field.name}
               name={field.name}
-              required={field.required}
+              required={required}
               rows={field.rows || 4}
               defaultValue={values[field.name] ?? ""}
               className="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"
@@ -67,13 +100,14 @@ export default function AdminForm({
               id={field.name}
               name={field.name}
               type={field.type || "text"}
-              required={field.required}
+              required={required}
               defaultValue={values[field.name] ?? ""}
               className="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"
             />
           )}
         </div>
-      ))}
+        );
+      })}
 
       <div className="flex items-center gap-3 pt-2">
         <button

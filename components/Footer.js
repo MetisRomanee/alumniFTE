@@ -1,20 +1,25 @@
+import { query } from "@/lib/db";
+
 // ลิงก์ในคอลัมน์ "เกี่ยวกับเรา" ของ footer แยกเป็น data ให้แก้ไขง่าย
+// ทั้งหมดชี้ไปหน้า /about จริงที่มีอยู่แล้ว (ยังไม่มีหน้าย่อยแยกตามหัวข้อ)
 const ABOUT_LINKS = [
-  { label: "ประวัติและสัญลักษณ์", href: "#" },
-  { label: "วัตถุประสงค์", href: "#" },
-  { label: "วิสัยทัศน์และพันธกิจ", href: "#" },
-  { label: "สมัครสมาชิก", href: "#" },
+  { label: "ประวัติและสัญลักษณ์", href: "/about" },
+  { label: "วัตถุประสงค์", href: "/about" },
+  { label: "วิสัยทัศน์และพันธกิจ", href: "/about" },
 ];
 
-// ไอคอนโซเชียล/ช่องทางติดต่อด่วน (ใช้ Material Symbols)
-const SOCIAL_ICONS = [
-  { icon: "public", label: "เว็บไซต์" },
-  { icon: "mail", label: "อีเมล" },
-  { icon: "call", label: "โทรศัพท์" },
-];
+// ท้ายเว็บไซต์ (Footer): ข้อมูลสมาคม + ลิงก์เกี่ยวกับเรา + ข้อมูลติดต่อจริงจาก DB + ลิขสิทธิ์
+// เป็น async server component ดึง contact_info เดียวกับหน้า /contact เพื่อไม่ให้ข้อมูลไม่ตรงกัน
+export default async function Footer() {
+  const rows = await query("SELECT * FROM contact_info WHERE id = 1");
+  const contact = rows[0];
 
-// ท้ายเว็บไซต์ (Footer): ข้อมูลสมาคม + ลิงก์เกี่ยวกับเรา + ข้อมูลติดต่อ + ลิขสิทธิ์
-export default function Footer() {
+  const socialIcons = [
+    contact?.facebook_url && { icon: "public", label: "Facebook", href: contact.facebook_url },
+    contact?.email && { icon: "mail", label: "อีเมล", href: `mailto:${contact.email}` },
+    contact?.phone && { icon: "call", label: "โทรศัพท์", href: `tel:${contact.phone.replace(/[^0-9+]/g, "")}` },
+  ].filter(Boolean);
+
   return (
     <footer className="bg-surface-container-lowest border-t-4 border-primary w-full pt-section-padding pb-stack-lg mt-auto">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter px-gutter max-w-[1280px] mx-auto">
@@ -29,10 +34,12 @@ export default function Footer() {
             ศูนย์กลางการรวมตัวของเหล่านักวิชาชีพครูช่างและนักการศึกษาทางเทคนิค
           </p>
           <div className="flex gap-4">
-            {SOCIAL_ICONS.map((item) => (
+            {socialIcons.map((item) => (
               <a
                 key={item.icon}
-                href="#"
+                href={item.href}
+                target={item.icon === "public" ? "_blank" : undefined}
+                rel={item.icon === "public" ? "noreferrer" : undefined}
                 aria-label={item.label}
                 className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all"
               >
@@ -59,18 +66,26 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* คอลัมน์ 3: ข้อมูลติดต่อสมาคม — ใส่ที่อยู่/เบอร์โทร/ช่องทางติดต่อจริงก่อนเผยแพร่ */}
+        {/* คอลัมน์ 3: ข้อมูลติดต่อสมาคม — ดึงจาก contact_info ตัวเดียวกับหน้า /contact */}
         <div className="md:col-span-4">
           <h5 className="font-bold text-on-surface mb-6">ติดต่อเรา</h5>
-          <p className="text-on-surface-variant font-body text-base mb-4 leading-relaxed">
-            [ที่อยู่สมาคม]
-          </p>
-          <p className="text-on-surface-variant font-body text-base mb-2">
-            โทร. [เบอร์โทรศัพท์]
-          </p>
-          <p className="text-on-surface-variant font-body text-base">
-            Line ID : [Line ID]
-          </p>
+          {contact?.address && (
+            <p className="text-on-surface-variant font-body text-base mb-4 leading-relaxed">
+              {contact.address}
+            </p>
+          )}
+          {contact?.phone && (
+            <p className="text-on-surface-variant font-body text-base mb-2">
+              โทร. {contact.phone}
+            </p>
+          )}
+          {contact?.line_url && (
+            <p className="text-on-surface-variant font-body text-base">
+              <a href={contact.line_url} target="_blank" rel="noreferrer" className="hover:text-primary">
+                LINE
+              </a>
+            </p>
+          )}
         </div>
       </div>
 

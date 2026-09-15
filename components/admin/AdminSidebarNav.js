@@ -5,16 +5,14 @@ import { usePathname } from "next/navigation";
 
 const NAV_ITEMS = [
   { href: "/admin", label: "แดชบอร์ด" },
-  { href: "/admin/news", label: "ข่าวสาร" },
+  { href: "/admin/content", label: "จัดการเนื้อหา" },
   { href: "/admin/notable-alumni", label: "ศิษย์เก่าดีเด่น" },
-  { href: "/admin/events", label: "ปฏิทินกิจกรรม" },
-  { href: "/admin/info-system", label: "ระบบสารสนเทศ" },
   { href: "/admin/about", label: "เกี่ยวกับเรา" },
   { href: "/admin/contact", label: "ติดต่อเรา" },
 ];
 
 // ไฮไลต์เมนูที่กำลังเปิดอยู่ในแถบด้านข้าง — /admin ไฮไลต์เฉพาะตอนอยู่หน้าแดชบอร์ดพอดี
-// ส่วนเมนูอื่น ๆ ไฮไลต์ตราบใดที่ path ปัจจุบันอยู่ในโซนนั้น (เช่น /admin/news/new ก็นับเป็น "ข่าวสาร")
+// ส่วนเมนูอื่น ๆ ไฮไลต์ตราบใดที่ path ปัจจุบันอยู่ในโซนนั้น (เช่น /admin/content/new ก็นับเป็น "จัดการเนื้อหา")
 export default function AdminSidebarNav() {
   const pathname = usePathname();
 

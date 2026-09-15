@@ -5,5 +5,5 @@ import { destroySession } from "@/lib/auth";
 
 export async function logoutAction() {
   await destroySession();
-  redirect("/admin/login");
+  redirect("/");
 }
