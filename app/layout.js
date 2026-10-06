@@ -1,4 +1,5 @@
 import { Be_Vietnam_Pro, Sarabun } from "next/font/google";
+import { getLocale } from "@/lib/i18n/locale";
 import "./globals.css";
 
 // ฟอนต์หัวข้อ/UI ภาษาอังกฤษ (ตามที่ระบุใน DESIGN.md ของเทมเพลต)
@@ -22,10 +23,14 @@ export const metadata = {
     "เว็บไซต์สมาคมศิษย์เก่าคณะครุศาสตร์อุตสาหกรรม มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ",
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  // อ่านภาษาปัจจุบันจากคุกกี้ (ตั้งค่าโดย LanguageSwitcher) เพื่อให้ attribute lang ของ <html>
+  // ตรงกับภาษาที่ผู้ใช้เลือกจริง — ไม่งั้น screen reader/เบราว์เซอร์จะอ่านเนื้อหาอังกฤษด้วยกฎภาษาไทยผิดๆ
+  const locale = await getLocale();
+
   return (
     <html
-      lang="th"
+      lang={locale}
       className={`${beVietnamPro.variable} ${sarabun.variable} h-full antialiased`}
     >
       <head>

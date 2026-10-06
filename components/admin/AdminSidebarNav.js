@@ -7,6 +7,7 @@ const NAV_ITEMS = [
   { href: "/admin", label: "แดชบอร์ด" },
   { href: "/admin/content", label: "จัดการเนื้อหา" },
   { href: "/admin/notable-alumni", label: "ศิษย์เก่าดีเด่น" },
+  { href: "/admin/members", label: "สมาชิกศิษย์เก่า" },
   { href: "/admin/about", label: "เกี่ยวกับเรา" },
   { href: "/admin/contact", label: "ติดต่อเรา" },
 ];

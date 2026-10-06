@@ -14,20 +14,18 @@ async function hasValidSession(request) {
   }
 }
 
+// แอดมินเข้าสู่ระบบผ่านหน้า /login เดียวกับสมาชิกศิษย์เก่า (ดู memberLoginAction ใน lib/member-actions.js)
+// /admin/login เดิมจึงเหลือแค่ redirect ต่อ เผื่อมีคนบุ๊กมาร์กไว้
 export default async function proxy(request) {
   const { pathname } = request.nextUrl;
-  const isLoginPage = pathname === "/admin/login";
   const authed = await hasValidSession(request);
 
-  if (isLoginPage) {
-    if (authed) {
-      return NextResponse.redirect(new URL("/admin", request.url));
-    }
-    return NextResponse.next();
+  if (pathname === "/admin/login") {
+    return NextResponse.redirect(new URL(authed ? "/admin" : "/login", request.url));
   }
 
   if (!authed) {
-    return NextResponse.redirect(new URL("/admin/login", request.url));
+    return NextResponse.redirect(new URL("/login", request.url));
   }
 
   return NextResponse.next();

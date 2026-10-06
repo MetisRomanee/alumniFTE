@@ -102,3 +102,19 @@ ON DUPLICATE KEY UPDATE slug = slug;
 INSERT INTO contact_info (id, address, phone, email, facebook_url, map_embed_url) VALUES
   (1, 'อาคาร 52 และ 44 เลขที่ 1518 ถนนประชาราษฎร์ 1 แขวงวงศ์สว่าง เขตบางซื่อ กรุงเทพฯ 10800 (คณะครุศาสตร์อุตสาหกรรม มจพ.)', '02-587-6079', 'teched@fte.kmutnb.ac.th', 'https://www.facebook.com/KMITNB.TEA/?locale=th_TH', 'https://www.google.com/maps?q=%E0%B8%84%E0%B8%93%E0%B8%B0%E0%B8%84%E0%B8%A3%E0%B8%B8%E0%B8%A8%E0%B8%B2%E0%B8%AA%E0%B8%95%E0%B8%A3%E0%B9%8C%E0%B8%AD%E0%B8%B8%E0%B8%95%E0%B8%AA%E0%B8%B2%E0%B8%AB%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1%20%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%A5%E0%B8%B1%E0%B8%A2%E0%B9%80%E0%B8%97%E0%B8%84%E0%B9%82%E0%B8%99%E0%B9%82%E0%B8%A5%E0%B8%A2%E0%B8%B5%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%AD%E0%B8%A1%E0%B9%80%E0%B8%81%E0%B8%A5%E0%B9%89%E0%B8%B2%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B9%80%E0%B8%AB%E0%B8%99%E0%B8%B7%E0%B8%AD&output=embed')
 ON DUPLICATE KEY UPDATE id = id;
+
+-- สมาชิกศิษย์เก่า (สมัครเอง/เข้าสู่ระบบเองจากหน้าเว็บสาธารณะ /register, /login) — แยกจาก admin_users คนละระบบ
+-- เข้าสู่ระบบด้วย student_id + รหัสผ่าน; department/occupation เก็บเป็นข้อความภาษาไทยตามรายการใน lib/members.js
+-- (ตรวจกับ allowlist ฝั่งเซิร์ฟเวอร์ก่อนบันทึก) เพื่อให้เปิดอ่านใน phpMyAdmin ได้ตรง ๆ
+CREATE TABLE IF NOT EXISTS members (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  student_id VARCHAR(20) NOT NULL UNIQUE,
+  full_name VARCHAR(200) NOT NULL,
+  department VARCHAR(100) NULL,
+  phone VARCHAR(20) NULL,
+  email VARCHAR(255) NULL,
+  occupation VARCHAR(100) NULL,
+  workplace VARCHAR(255) NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

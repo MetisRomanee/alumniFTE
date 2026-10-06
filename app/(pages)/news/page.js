@@ -2,6 +2,7 @@ import Image from "next/image";
 import PlaceholderImage from "@/components/PlaceholderImage";
 import { query } from "@/lib/db";
 import { getUpcomingEvents, getAllEvents } from "@/lib/events";
+import { getDictionary } from "@/lib/i18n/locale";
 
 export const metadata = { title: "ข่าวสารและปฏิทินกิจกรรม | สมาคมศิษย์เก่า คอบ. มจพ." };
 export const dynamic = "force-dynamic";
@@ -9,18 +10,20 @@ export const dynamic = "force-dynamic";
 // หน้ารวมข่าวสาร + ปฏิทินกิจกรรม (เดิมแยก /news กับ /events สองหน้า ยุบมาเป็นหน้าเดียวตามคำขอผู้ใช้)
 // โครงหน้า: กล่องกิจกรรมใกล้ถึงสรุปย่อด้านบน -> กริดข่าวสาร -> ปฏิทินกิจกรรมแบบเต็มด้านล่างสุด (id="calendar")
 export default async function NewsPage() {
-  const [items, upcomingEvents, allEvents] = await Promise.all([
+  const [items, upcomingEvents, allEvents, dict] = await Promise.all([
     query(
       "SELECT * FROM contents WHERE type = 'news' ORDER BY featured DESC, item_date DESC, sort_order ASC"
     ),
     getUpcomingEvents(5),
     getAllEvents(),
+    getDictionary(),
   ]);
+  const t = dict.pages.news;
 
   return (
     <div className="py-section-padding px-gutter max-w-[1280px] mx-auto">
       <h1 className="font-heading text-3xl text-primary font-bold mb-8">
-        ข่าวสารและกิจกรรม
+        {t.title}
       </h1>
 
       {/* แถบกิจกรรมที่กำลังจะมาถึง สรุปย่อด้านบน — ใกล้ถึงภายใน 3 วันไฮไลต์สีแดง ลิงก์ไปปฏิทินเต็มด้านล่าง */}
@@ -28,14 +31,14 @@ export default async function NewsPage() {
         <div className="flex items-center justify-between mb-4">
           <h2 className="font-heading text-lg font-bold text-on-surface flex items-center gap-2">
             <span className="material-symbols-outlined text-primary">event</span>
-            กิจกรรมที่กำลังจะมาถึง
+            {t.upcomingHeading}
           </h2>
           <a href="#calendar" className="text-primary text-sm font-bold hover:underline whitespace-nowrap">
-            ดูปฏิทินทั้งหมด
+            {t.viewFullCalendar}
           </a>
         </div>
         {upcomingEvents.length === 0 ? (
-          <p className="text-on-surface-variant text-sm">ยังไม่มีกิจกรรมที่จะจัดขึ้นเร็ว ๆ นี้</p>
+          <p className="text-on-surface-variant text-sm">{t.noUpcomingEvents}</p>
         ) : (
           <ul className="divide-y divide-border-light">
             {upcomingEvents.map((event) => (
@@ -54,10 +57,10 @@ export default async function NewsPage() {
                   }`}
                 >
                   {event.daysUntil === 0
-                    ? "วันนี้"
+                    ? t.today
                     : event.isSoon
-                    ? `อีก ${event.daysUntil} วัน`
-                    : new Date(event.item_date).toLocaleDateString("th-TH")}
+                    ? t.daysLeft(event.daysUntil)
+                    : new Date(event.item_date).toLocaleDateString(t.dateLocale)}
                 </span>
               </li>
             ))}
@@ -65,9 +68,9 @@ export default async function NewsPage() {
         )}
       </div>
 
-      <h2 className="font-heading text-2xl text-on-surface font-bold mb-6">ข่าวสาร</h2>
+      <h2 className="font-heading text-2xl text-on-surface font-bold mb-6">{t.newsHeading}</h2>
       {items.length === 0 ? (
-        <p className="text-on-surface-variant mb-16">ยังไม่มีข่าวสาร</p>
+        <p className="text-on-surface-variant mb-16">{t.noNews}</p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
           {items.map((item) => (
@@ -96,7 +99,7 @@ export default async function NewsPage() {
                   {item.excerpt}
                 </p>
                 <span className="text-xs text-outline">
-                  {item.item_date ? new Date(item.item_date).toLocaleDateString("th-TH") : ""}
+                  {item.item_date ? new Date(item.item_date).toLocaleDateString(t.dateLocale) : ""}
                 </span>
               </div>
             </div>
@@ -106,9 +109,9 @@ export default async function NewsPage() {
 
       {/* ปฏิทินกิจกรรมแบบเต็ม — ใกล้วันนี้สุดขึ้นก่อน (ภายใน 3 วัน = ไฮไลต์สีแดง) ตามด้วยอดีต */}
       <div id="calendar" className="scroll-mt-32">
-        <h2 className="font-heading text-2xl text-on-surface font-bold mb-6">ปฏิทินกิจกรรมทั้งหมด</h2>
+        <h2 className="font-heading text-2xl text-on-surface font-bold mb-6">{t.fullCalendarHeading}</h2>
         {allEvents.length === 0 ? (
-          <p className="text-on-surface-variant">ยังไม่มีกิจกรรม</p>
+          <p className="text-on-surface-variant">{t.noEvents}</p>
         ) : (
           <div className="space-y-6">
             {allEvents.map((event) => (
@@ -135,7 +138,7 @@ export default async function NewsPage() {
                     </h4>
                     {event.isSoon && (
                       <span className="text-error text-xs font-bold bg-error-container px-2 py-0.5 rounded-full whitespace-nowrap">
-                        {event.daysUntil === 0 ? "วันนี้" : `อีก ${event.daysUntil} วัน`}
+                        {event.daysUntil === 0 ? t.today : t.daysLeft(event.daysUntil)}
                       </span>
                     )}
                   </div>
@@ -146,7 +149,7 @@ export default async function NewsPage() {
                   >
                     <span className="flex items-center gap-1">
                       <span className="material-symbols-outlined text-sm">calendar_today</span>
-                      {new Date(event.item_date).toLocaleDateString("th-TH")}
+                      {new Date(event.item_date).toLocaleDateString(t.dateLocale)}
                       {event.event_time ? ` · ${event.event_time}` : ""}
                     </span>
                     {event.location && (

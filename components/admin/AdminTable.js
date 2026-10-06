@@ -1,10 +1,11 @@
 import Link from "next/link";
 import DeleteButton from "@/components/admin/DeleteButton";
 
-// ตารางรายการแอดมินแบบ generic — ใช้ร่วมกันทุก entity ที่เป็น list (news, notable_alumni, events, scholarships)
-export default function AdminTable({ columns, rows, entity, deleteAction }) {
+// ตารางรายการแอดมินแบบ generic — ใช้ร่วมกันทุก entity ที่เป็น list (news, notable_alumni, events, scholarships, members)
+// editable=false ซ่อนลิงก์ "แก้ไข" (เช่น สมาชิกศิษย์เก่าที่แอดมินดู/ลบได้อย่างเดียว); deleteConfirm = ข้อความยืนยันก่อนลบ
+export default function AdminTable({ columns, rows, entity, deleteAction, editable = true, deleteConfirm, emptyText = "ยังไม่มีข้อมูล" }) {
   return (
-    <div className="bg-white border border-border-light rounded-2xl overflow-hidden">
+    <div className="bg-white border border-border-light rounded-2xl overflow-x-auto">
       <table className="w-full text-sm text-left">
         <thead className="bg-surface-subtle text-on-surface-variant">
           <tr>
@@ -23,7 +24,7 @@ export default function AdminTable({ columns, rows, entity, deleteAction }) {
                 colSpan={columns.length + 1}
                 className="px-4 py-6 text-center text-on-surface-variant"
               >
-                ยังไม่มีข้อมูล
+                {emptyText}
               </td>
             </tr>
           )}
@@ -35,17 +36,19 @@ export default function AdminTable({ columns, rows, entity, deleteAction }) {
                 </td>
               ))}
               <td className="px-4 py-3 text-right whitespace-nowrap">
-                <Link
-                  href={`/admin/${entity}/${row.id}/edit`}
-                  className="text-primary hover:underline text-xs font-bold mr-4"
-                >
-                  แก้ไข
-                </Link>
+                {editable && (
+                  <Link
+                    href={`/admin/${entity}/${row.id}/edit`}
+                    className="text-primary hover:underline text-xs font-bold mr-4"
+                  >
+                    แก้ไข
+                  </Link>
+                )}
                 <form
                   action={deleteAction.bind(null, row.id)}
                   className="inline"
                 >
-                  <DeleteButton />
+                  <DeleteButton label={deleteConfirm} />
                 </form>
               </td>
             </tr>

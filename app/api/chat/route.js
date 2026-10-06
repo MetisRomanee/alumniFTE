@@ -38,9 +38,9 @@ export async function POST(request) {
     return Response.json({ reply });
   } catch (err) {
     console.error("chat api error:", err);
-    return Response.json(
-      { error: "ขออภัย ระบบแชทบอทขัดข้องชั่วคราว กรุณาลองใหม่ภายหลัง" },
-      { status: 500 }
-    );
+    const message = err?.quotaExceeded
+      ? "ขออภัย แชทบอทถูกใช้งานครบโควตาฟรีของวันนี้แล้ว กรุณาลองใหม่พรุ่งนี้"
+      : "ขออภัย ระบบแชทบอทขัดข้องชั่วคราว กรุณาลองใหม่ภายหลัง";
+    return Response.json({ error: message }, { status: 500 });
   }
 }

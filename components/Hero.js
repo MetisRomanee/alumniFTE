@@ -1,8 +1,12 @@
+import Link from "next/link";
 import Image from "next/image";
+import { getDictionary } from "@/lib/i18n/locale";
 
 // ส่วนหัวเรื่อง (Hero Section) ของหน้าแรก
 // ประกอบด้วย: รูปพื้นหลังแคมปัส + gradient สีเขียวทับ, หัวข้อใหญ่, ปุ่ม CTA สองปุ่ม
-export default function Hero() {
+export default async function Hero() {
+  const { hero: t } = await getDictionary();
+
   return (
     <section className="relative h-[85vh] flex items-center overflow-hidden">
       {/* รูปพื้นหลัง + gradient overlay สีเขียวแบรนด์ */}
@@ -22,27 +26,24 @@ export default function Hero() {
       <div className="relative z-10 px-gutter max-w-[1280px] mx-auto w-full">
         <div className="max-w-2xl text-on-primary">
           <span className="inline-block px-4 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-xs mb-6">
-            FTE ALUMNI KMUTNB
+            {t.badge}
           </span>
           <h1 className="font-heading text-4xl md:text-5xl font-bold mb-6 leading-tight">
-            ยินดีต้อนรับสู่สมาคมศิษย์เก่าครุศาสตร์อุตสาหกรรม มจพ.
+            {t.title}
           </h1>
-          <p className="font-body text-lg mb-10 opacity-90">
-            เชื่อมต่อสัมพันธ์ สร้างสรรค์ปัญญา พัฒนาเทคโนโลยี
-            เพื่อความก้าวหน้าของวิชาชีพครูช่างและสถาบันอันเป็นที่รัก
-          </p>
+          <p className="font-body text-lg mb-10 opacity-90">{t.subtitle}</p>
           <div className="flex flex-wrap gap-4">
-            <button
-              type="button"
-              className="bg-white text-primary px-8 py-4 rounded-xl font-label-md text-sm font-bold hover:bg-surface-container-high transition-all shadow-lg active:scale-95"
+            <Link
+              href="/register"
+              className="inline-block bg-white text-primary px-8 py-4 rounded-xl font-label-md text-sm font-bold hover:bg-surface-container-high transition-all shadow-lg active:scale-95"
             >
-              สมัครสมาชิก
-            </button>
+              {t.ctaPrimary}
+            </Link>
             <button
               type="button"
               className="border-2 border-white/40 text-white px-8 py-4 rounded-xl font-label-md text-sm font-bold hover:bg-white/10 backdrop-blur-md transition-all active:scale-95"
             >
-              สำรวจกิจกรรม
+              {t.ctaSecondary}
             </button>
           </div>
         </div>

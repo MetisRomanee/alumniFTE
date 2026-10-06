@@ -1,23 +1,28 @@
 import Image from "next/image";
 import PlaceholderImage from "@/components/PlaceholderImage";
 import { query } from "@/lib/db";
+import { getDictionary } from "@/lib/i18n/locale";
 
 export const metadata = { title: "ทุนการศึกษา | สมาคมศิษย์เก่า คอบ. มจพ." };
 export const dynamic = "force-dynamic";
 
 export default async function ScholarshipsPage() {
-  const scholarships = await query(
-    "SELECT * FROM contents WHERE type = 'scholarship' ORDER BY item_date ASC, sort_order ASC"
-  );
+  const [scholarships, dict] = await Promise.all([
+    query(
+      "SELECT * FROM contents WHERE type = 'scholarship' ORDER BY item_date ASC, sort_order ASC"
+    ),
+    getDictionary(),
+  ]);
+  const t = dict.pages.scholarships;
 
   return (
     <div className="py-section-padding px-gutter max-w-[1280px] mx-auto">
       <h1 className="font-heading text-3xl text-primary font-bold mb-12">
-        ทุนการศึกษา
+        {t.title}
       </h1>
 
       {scholarships.length === 0 ? (
-        <p className="text-on-surface-variant">ยังไม่มีทุนการศึกษาในขณะนี้</p>
+        <p className="text-on-surface-variant">{t.empty}</p>
       ) : (
         <div className="space-y-6">
           {scholarships.map((scholarship) => (
@@ -51,7 +56,7 @@ export default async function ScholarshipsPage() {
                   {scholarship.item_date && (
                     <span className="flex items-center gap-1">
                       <span className="material-symbols-outlined text-sm">calendar_today</span>
-                      ปิดรับสมัคร {new Date(scholarship.item_date).toLocaleDateString("th-TH")}
+                      {t.deadlinePrefix} {new Date(scholarship.item_date).toLocaleDateString(t.dateLocale)}
                     </span>
                   )}
                 </div>
@@ -65,7 +70,7 @@ export default async function ScholarshipsPage() {
                     rel="noreferrer"
                     className="inline-block bg-primary text-on-primary px-5 py-2 rounded-full text-sm font-bold hover:opacity-90"
                   >
-                    สมัคร/ดูรายละเอียด
+                    {t.apply}
                   </a>
                 )}
               </div>

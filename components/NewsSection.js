@@ -1,10 +1,11 @@
 import Image from "next/image";
 import PlaceholderImage from "@/components/PlaceholderImage";
 import { query } from "@/lib/db";
+import { getDictionary, getLocale } from "@/lib/i18n/locale";
 
 // การ์ดข่าวเด่น (ใบใหญ่ ครอบ 2 คอลัมน์ x 2 แถวใน bento grid)
 // แสดงรูปเต็มการ์ด พร้อมข้อความไล่เฉดมืดทับด้านล่างเพื่อให้อ่านตัวหนังสือสีขาวได้ชัดเจน
-function FeaturedNewsCard({ item }) {
+function FeaturedNewsCard({ item, dateLocale, viewsLabel }) {
   return (
     <div className="md:col-span-2 md:row-span-2 group relative overflow-hidden rounded-2xl bg-white border border-border-light shadow-sm hover:shadow-xl transition-all duration-500">
       {item.image_path ? (
@@ -27,11 +28,11 @@ function FeaturedNewsCard({ item }) {
         <div className="flex items-center gap-4 text-xs opacity-70">
           <span className="flex items-center gap-1">
             <span className="material-symbols-outlined text-sm">calendar_today</span>
-            {new Date(item.item_date).toLocaleDateString("th-TH")}
+            {new Date(item.item_date).toLocaleDateString(dateLocale)}
           </span>
           <span className="flex items-center gap-1">
             <span className="material-symbols-outlined text-sm">visibility</span>
-            {item.views} views
+            {item.views} {viewsLabel}
           </span>
         </div>
       </div>
@@ -40,7 +41,7 @@ function FeaturedNewsCard({ item }) {
 }
 
 // การ์ดข่าวย่อย: รูปด้านบน + เนื้อหาด้านล่าง
-function NewsCard({ item }) {
+function NewsCard({ item, dateLocale }) {
   return (
     <div className="group bg-white rounded-2xl border border-border-light overflow-hidden hover:shadow-lg transition-all duration-300">
       <div className="relative h-48 overflow-hidden">
@@ -66,7 +67,7 @@ function NewsCard({ item }) {
           {item.excerpt}
         </p>
         <span className="text-xs text-outline">
-          {item.item_date ? new Date(item.item_date).toLocaleDateString("th-TH") : ""}
+          {item.item_date ? new Date(item.item_date).toLocaleDateString(dateLocale) : ""}
         </span>
       </div>
     </div>
@@ -76,9 +77,15 @@ function NewsCard({ item }) {
 // ส่วนแสดง "ข่าวประชาสัมพันธ์และกิจกรรม" บนหน้าแรก จัดวางแบบ bento grid
 // ข่าวที่ featured=1 (หรือข่าวล่าสุดถ้าไม่มีข่าวไหนตั้งค่า featured) = การ์ดใหญ่เด่น, ที่เหลือ = การ์ดย่อย
 export default async function NewsSection() {
-  const items = await query(
-    "SELECT * FROM contents WHERE type = 'news' ORDER BY featured DESC, sort_order ASC, id DESC LIMIT 4"
-  );
+  const [items, dict, locale] = await Promise.all([
+    query(
+      "SELECT * FROM contents WHERE type = 'news' ORDER BY featured DESC, sort_order ASC, id DESC LIMIT 4"
+    ),
+    getDictionary(),
+    getLocale(),
+  ]);
+  const t = dict.news;
+  const dateLocale = locale === "en" ? "en-GB" : "th-TH";
 
   if (items.length === 0) return null;
 
@@ -90,7 +97,7 @@ export default async function NewsSection() {
       <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
         <div>
           <h2 className="font-heading text-3xl text-primary mb-2 font-bold">
-            ข่าวประชาสัมพันธ์และกิจกรรม
+            {t.heading}
           </h2>
           <div className="h-1.5 w-24 bg-secondary-container rounded-full" />
         </div>
@@ -98,7 +105,7 @@ export default async function NewsSection() {
           href="/news"
           className="flex items-center gap-2 font-label-md text-sm text-primary hover:underline group"
         >
-          ดูข่าวทั้งหมด
+          {t.viewAll}
           <span className="material-symbols-outlined transition-transform group-hover:translate-x-1">
             arrow_forward
           </span>
@@ -106,9 +113,9 @@ export default async function NewsSection() {
       </div>
 
       <div className="bento-grid">
-        <FeaturedNewsCard item={featured} />
+        <FeaturedNewsCard item={featured} dateLocale={dateLocale} viewsLabel={t.views} />
         {rest.map((item) => (
-          <NewsCard key={item.id} item={item} />
+          <NewsCard key={item.id} item={item} dateLocale={dateLocale} />
         ))}
       </div>
     </section>

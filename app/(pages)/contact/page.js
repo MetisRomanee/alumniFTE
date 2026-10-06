@@ -1,18 +1,23 @@
 import { query } from "@/lib/db";
+import { getDictionary } from "@/lib/i18n/locale";
 
 export const metadata = { title: "ติดต่อเรา | สมาคมศิษย์เก่า คอบ. มจพ." };
 export const dynamic = "force-dynamic";
 
 export default async function ContactPage() {
-  const rows = await query("SELECT * FROM contact_info WHERE id = 1");
+  const [rows, dict] = await Promise.all([
+    query("SELECT * FROM contact_info WHERE id = 1"),
+    getDictionary(),
+  ]);
   const contact = rows[0];
+  const t = dict.pages.contact;
 
   if (!contact) return null;
 
   return (
     <div className="py-section-padding px-gutter max-w-[900px] mx-auto">
       <h1 className="font-heading text-3xl text-primary font-bold mb-10">
-        ติดต่อเรา
+        {t.title}
       </h1>
 
       <div className="bg-white rounded-2xl border border-border-light p-8 space-y-4 mb-8">
@@ -64,7 +69,7 @@ export default async function ContactPage() {
             src={contact.map_embed_url}
             className="w-full h-full"
             loading="lazy"
-            title="แผนที่"
+            title={t.mapTitle}
           />
         </div>
       )}

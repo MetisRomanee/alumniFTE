@@ -1,23 +1,26 @@
 import Image from "next/image";
 import PlaceholderImage from "@/components/PlaceholderImage";
 import { query } from "@/lib/db";
+import { getDictionary } from "@/lib/i18n/locale";
 
 export const metadata = { title: "ศิษย์เก่าดีเด่น | สมาคมศิษย์เก่า คอบ. มจพ." };
 export const dynamic = "force-dynamic";
 
 export default async function NotableAlumniPage() {
-  const alumni = await query(
-    "SELECT * FROM notable_alumni ORDER BY sort_order ASC, id ASC"
-  );
+  const [alumni, dict] = await Promise.all([
+    query("SELECT * FROM notable_alumni ORDER BY sort_order ASC, id ASC"),
+    getDictionary(),
+  ]);
+  const t = dict.pages.notableAlumni;
 
   return (
     <div className="py-section-padding px-gutter max-w-[1280px] mx-auto">
       <h1 className="font-heading text-3xl text-primary font-bold mb-12">
-        ทำเนียบศิษย์เก่าดีเด่น
+        {t.title}
       </h1>
 
       {alumni.length === 0 ? (
-        <p className="text-on-surface-variant">ยังไม่มีข้อมูลศิษย์เก่าดีเด่น</p>
+        <p className="text-on-surface-variant">{t.empty}</p>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10">
           {alumni.map((alumnus) => (
