@@ -1,0 +1,42 @@
+@startuml cd-01d-chatbot
+' Class Diagram ส่วนที่ 4: ระบบตอบกลับอัตโนมัติ
+!include _a4.iuml
+hide circle
+hide empty members
+
+class ChatService <<control>> {
+  + answer(question, history, member?)
+  - retrieveContext(question) : String
+  - buildPrompt(context, member?)
+}
+interface GeminiClient <<external>> {
+  + generateContent(prompt, history)
+}
+class ChatbotFAQ {
+  - question : String
+  - answer : String
+  - keywords : String
+  - linkUrl : String
+  - isActive : boolean
+}
+class ChatSession {
+  - sessionKey : UUID
+  - startedAt : DateTime
+}
+class ChatMessage {
+  - role : String
+  - message : String
+  - isFallback : boolean
+  - outOfScope : boolean
+  - latencyMs : int
+}
+class Content <<ภาพ cd-01b>>
+class Member <<ภาพ cd-01a>>
+
+ChatService .up.> GeminiClient : <<call>>
+ChatService ..> ChatbotFAQ : <<use>>
+ChatService ..> Content : <<use>>
+ChatService ..> ChatSession : <<create>>
+ChatSession "1" *-- "0..*" ChatMessage
+ChatSession "0..*" --> "0..1" Member : owner
+@enduml

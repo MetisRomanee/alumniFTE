@@ -1,0 +1,64 @@
+@startuml cd-01b-content
+' Class Diagram ส่วนที่ 2: เนื้อหา กิจกรรม การลงทะเบียน คลังภาพ
+!include _a4.iuml
+hide circle
+hide empty members
+
+abstract class Content {
+  # id : int
+  # title : String
+  # excerpt : String
+  # body : String
+  # imagePath : String
+  # itemDate : Date
+}
+class News {
+  - category : String
+  - featured : boolean
+  - views : int
+}
+class Event {
+  - location : String
+  - capacity : int
+  - registrationOpen : boolean
+  - registrationDeadline : Date
+  + seatsLeft() : int
+  + canRegister(m) : boolean
+}
+class Scholarship {
+  - amount : String
+  - eligibility : String
+  - applicationUrl : String
+  + isOpen() : boolean
+}
+class EventRegistration {
+  - status : RegistrationStatus
+  - note : String
+  - registeredAt : DateTime
+  + cancel() : void
+}
+enum RegistrationStatus {
+  REGISTERED
+  CANCELLED
+  ATTENDED
+}
+class GalleryAlbum {
+  - title : String
+  - albumDate : Date
+  + addPhoto(path, caption)
+}
+class GalleryPhoto {
+  - imagePath : String
+  - caption : String
+}
+class Member <<ภาพ cd-01a>>
+
+Content <|-- News
+Content <|-- Event
+Content <|-- Scholarship
+Event "1" -- "0..*" EventRegistration
+EventRegistration "0..*" -right- "1" Member
+EventRegistration ..> RegistrationStatus
+Event "0..1" -- "0..*" GalleryAlbum
+GalleryAlbum "1" *-- "0..*" GalleryPhoto
+@enduml

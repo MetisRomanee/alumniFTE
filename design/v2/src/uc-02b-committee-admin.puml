@@ -1,0 +1,32 @@
+@startuml uc-02b-committee-admin
+' Use Case: คณะกรรมการและผู้ดูแลระบบ — สมาชิก รายงาน แชตบอต สิทธิ์ (ขอบเขต 5.2 ส่วนที่ 2)
+!include _a4.iuml
+left to right direction
+
+actor "คณะกรรมการสมาคม\n(Committee)" as Committee
+actor "ผู้ดูแลระบบ\n(Administrator)" as Admin
+Admin -|> Committee
+
+rectangle "ระบบหลังบ้าน (Back Office)" {
+  usecase "UC-09\nเข้าสู่ระบบ" as UC09
+  usecase "UC-22\nตรวจสอบและยืนยัน\nสถานะสมาชิก" as UC22
+  usecase "UC-23\nจัดการทะเบียนศิษย์เก่า" as UC23
+  usecase "UC-24\nส่งออกข้อมูลเป็น Excel" as UC24
+  usecase "UC-30\nดูรายงานและสถิติ" as UC30
+  usecase "UC-33\nจัดการฐานความรู้แชตบอต\nและดูประวัติสนทนา" as UC33
+  usecase "UC-29\nจัดการบัญชีผู้ใช้\nและกำหนดสิทธิ์" as UC29
+}
+
+Committee -- UC09
+Committee -- UC22
+Committee -- UC23
+Committee -- UC30
+Committee -- UC33
+Admin -- UC29
+UC23 <.left. UC24 : <<extend>>
+
+note bottom of Admin
+  สืบทอดทุก Use Case ของคณะกรรมการ
+  (รวมภาพ uc-02a) และมีสิทธิ์ UC-29 เพิ่ม
+end note
+@enduml

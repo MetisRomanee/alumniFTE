@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- Component Diagram: สถาปัตยกรรมระบบแบบแบ่งชั้น (Layered Architecture)
+     กว้าง 552px = พื้นที่พิมพ์ A4 แนวตั้ง 14.6 ซม. ตัวอักษร 14px = 10.5 pt เมื่อพิมพ์ -->
+<html lang="th"><head><meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: "Leelawadee UI", sans-serif; font-size: 14px; color: #111; background: #fff; width: 552px; }
+  #figure { padding: 6px; }
+  .layer { border: 1.5px solid #00502D; border-radius: 6px; padding: 6px 8px 8px; }
+  .layer > h3 { font-size: 14px; color: #00502D; margin-bottom: 6px; }
+  .row { display: flex; gap: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .c { flex: 1; background: #F4F8F5; border: 1px solid #222; border-radius: 4px; padding: 5px 6px; text-align: center; line-height: 1.3; }
+  .c small { display: block; font-size: 12px; color: #444; }
+  .ext { background: #fff; }
+  .arrow { text-align: center; height: 26px; position: relative; font-size: 12px; }
+  .arrow::before { content: ""; position: absolute; left: 50%; top: 2px; bottom: 7px; border-left: 1.5px solid #222; }
+  .arrow::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 1px; border: 5px solid transparent; border-top: 7px solid #222; border-bottom: 0; }
+  .arrow span { position: absolute; left: calc(50% + 8px); top: 5px; }
+  .arrows { display: flex; } .arrows .arrow { flex: 1; }
+  .cols { display: flex; gap: 8px; } .col { flex: 1; display: flex; flex-direction: column; } .col > .c { flex: none; }
+  .arrow.grow { flex: 1; }
+  .actor { text-align: center; font-weight: bold; }
+</style></head><body><div id="figure">
+  <div class="actor">ผู้ใช้งาน (Guest / Alumni / Committee / Admin)</div>
+  <div class="arrow"><span>HTTPS</span></div>
+
+  <div class="layer"><h3>Client (เบราว์เซอร์)</h3>
+    <div class="row"><div class="c">หน้าเว็บ React<small>Client Components</small></div><div class="c">ChatWidget<small>หน้าต่างสนทนา</small></div></div>
+  </div>
+  <div class="arrows"><div class="arrow"><span>HTTP request</span></div><div class="arrow"><span>POST /api/chat (JSON)</span></div></div>
+
+  <div class="layer"><h3>Presentation Layer</h3>
+    <div class="row"><div class="c">proxy.js<small>ตรวจ session และสิทธิ์ก่อนเข้า /admin</small></div><div class="c">Server Components<small>app/(pages), app/admin</small></div></div>
+  </div>
+  <div class="arrow"></div>
+
+  <div class="layer"><h3>API Layer (Backend)</h3>
+    <div class="row"><div class="c">Server Actions<small>actions.js ของแต่ละหน้า</small></div><div class="c">REST API<small>app/api/* (Route Handlers)</small></div></div>
+  </div>
+  <div class="arrow"></div>
+
+  <div class="layer"><h3>Business Logic Layer (lib/)</h3>
+    <div class="grid">
+      <div class="c">AuthService<small>auth.js</small></div>
+      <div class="c">MemberService<small>members.js</small></div>
+      <div class="c">EventService<small>events.js</small></div>
+      <div class="c">ContentService<small>admin/crud.js</small></div>
+      <div class="c">ChatService<small>chatbot/</small></div>
+      <div class="c">ExportService<small>export-excel.js</small></div>
+      <div class="c">UploadService<small>uploads.js</small></div>
+      <div class="c">GeminiClient<small>chatbot/gemini.js</small></div>
+    </div>
+  </div>
+  <div class="cols">
+    <div class="col">
+      <div class="arrow"></div>
+      <div class="layer"><h3>Data Access Layer</h3>
+        <div class="c">db.js<small>mysql2 pool<br>parameterized query</small></div>
+      </div>
+      <div class="arrow"><span>TCP 3306</span></div>
+      <div class="c ext">MySQL / MariaDB<small>ฐานข้อมูล alumni_fte</small></div>
+    </div>
+    <div class="col">
+      <div class="arrow grow"><span>อ่าน/เขียนไฟล์</span></div>
+      <div class="c ext">public/uploads<small>ไฟล์รูปภาพ</small></div>
+    </div>
+    <div class="col">
+      <div class="arrow grow"><span>HTTPS<br>+ API key</span></div>
+      <div class="c ext">Google Gemini API<small>บริการภายนอก</small></div>
+    </div>
+  </div>
+</div></body></html>

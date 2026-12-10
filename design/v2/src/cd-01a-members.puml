@@ -1,0 +1,57 @@
+@startuml cd-01a-members
+' Class Diagram ส่วนที่ 1: ผู้ใช้ สมาชิก และสิทธิ์
+!include _a4.iuml
+hide circle
+hide empty members
+
+enum Role {
+  ADMIN
+  COMMITTEE
+}
+enum MemberStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+class AdminUser {
+  - id : int
+  - username : String
+  - passwordHash : String
+  - fullName : String
+  - role : Role
+  - isActive : boolean
+  + login(username, password) : Session
+  + hasRole(role) : boolean
+}
+
+class Member {
+  - id : int
+  - studentId : String
+  - memberNo : String
+  - fullName : String
+  - department : String
+  - generation : String
+  - graduationYear : int
+  - occupation : String
+  - workplace : String
+  - status : MemberStatus
+  + register() : void
+  + updateProfile(data) : void
+  + verify(by) : void
+  + reject(by, reason) : void
+  + publicProfile() : Map
+}
+
+class PrivacySetting <<value object>> {
+  - showPhone : boolean
+  - showEmail : boolean
+  - showWorkplace : boolean
+  - showOccupation : boolean
+}
+
+AdminUser ..> Role
+Member ..> MemberStatus
+Member *-down- "1" PrivacySetting
+Member "0..*" -right-> "0..1" AdminUser : verifiedBy
+@enduml

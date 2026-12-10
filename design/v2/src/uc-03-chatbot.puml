@@ -1,0 +1,28 @@
+@startuml uc-03-chatbot
+' Use Case: ระบบตอบกลับอัตโนมัติ (ขอบเขต 5.3)
+!include _a4.iuml
+
+actor "บุคคลทั่วไป\n(Guest)" as Guest
+actor "ศิษย์เก่า\n(Alumni)" as Alumni
+actor "Gemini API\n<<system>>" as Gemini
+Guest <|-up- Alumni
+
+rectangle "ระบบตอบกลับอัตโนมัติ" {
+  usecase "UC-44\nปฏิเสธคำถามนอกขอบเขต\nแนะนำช่องทางติดต่อ" as UC44
+  usecase "UC-45\nแนบลิงก์หน้าเว็บ\nที่เกี่ยวข้อง" as UC45
+  usecase "UC-46\nสอบถามสถานะสมาชิก\nและการลงทะเบียนของตน" as UC46
+  usecase "UC-41\nสนทนากับแชตบอต" as UC41
+  usecase "UC-42\nค้นข้อมูลที่เกี่ยวข้อง\nจากฐานข้อมูลสมาคม" as UC42
+  usecase "UC-43\nสร้างคำตอบด้วย\nโมเดลภาษา Gemini" as UC43
+  usecase "UC-47\nบันทึกประวัติ\nการสนทนา" as UC47
+}
+
+Guest -down- UC41
+UC41 <.up. UC44 : <<extend>>
+UC41 <.up. UC45 : <<extend>>
+UC41 <.up. UC46 : <<extend>>
+UC41 .down.> UC42 : <<include>>
+UC41 .down.> UC43 : <<include>>
+UC41 .down.> UC47 : <<include>>
+UC43 -down- Gemini
+@enduml

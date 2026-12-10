@@ -1,0 +1,44 @@
+@startuml er-01-members
+' ER ส่วนที่ 1: บัญชีเจ้าหน้าที่และสมาชิกศิษย์เก่า
+!include _a4.iuml
+!include _er.iuml
+
+entity "admin_users\nบัญชีเจ้าหน้าที่" as admin_users {
+  * **id** : INT <<PK>>
+  --
+  * username : VARCHAR(100) <<UQ>>
+  * password_hash : VARCHAR(255)
+  * full_name : VARCHAR(200)
+  email : VARCHAR(255)
+  * role : ENUM(admin, committee)
+  * is_active : TINYINT(1)
+  last_login_at : DATETIME
+  created_at, updated_at
+}
+
+entity "members\nสมาชิกศิษย์เก่า" as members {
+  * **id** : INT <<PK>>
+  --
+  * student_id : VARCHAR(20) <<UQ>>
+  member_no : VARCHAR(20) <<UQ>>
+  * full_name : VARCHAR(200)
+  department : VARCHAR(100)
+  generation : VARCHAR(20)
+  graduation_year : SMALLINT
+  phone, email, line_id
+  occupation, workplace
+  profile_image : VARCHAR(500)
+  * password_hash : VARCHAR(255)
+  * status : ENUM(pending,
+      verified, rejected)
+  reject_reason : VARCHAR(500)
+  verified_by : INT <<FK>>
+  verified_at : DATETIME
+  * show_phone, show_email
+  * show_workplace, show_occupation
+  pdpa_consent_at : DATETIME
+  created_at, updated_at
+}
+
+admin_users |o-right-o{ members : ยืนยัน >
+@enduml

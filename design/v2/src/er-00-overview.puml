@@ -1,0 +1,36 @@
+@startuml er-00-overview
+' ER ภาพรวม: แสดงเฉพาะชื่อตารางและความสัมพันธ์ (รายละเอียดฟิลด์ดูภาพ er-01 ถึง er-04 และพจนานุกรมข้อมูล)
+!include _a4.iuml
+!include _er.iuml
+left to right direction
+
+entity "admin_users\nบัญชีเจ้าหน้าที่" as admin_users
+entity "members\nสมาชิกศิษย์เก่า" as members
+entity "contents\nข่าว/กิจกรรม/ทุน" as contents
+entity "event_registrations\nการลงทะเบียน" as event_registrations
+entity "gallery_albums\nอัลบั้มภาพ" as gallery_albums
+entity "gallery_photos\nภาพในอัลบั้ม" as gallery_photos
+entity "notable_alumni\nศิษย์เก่าดีเด่น" as notable_alumni
+entity "committee_members\nคณะกรรมการ" as committee_members
+entity "job_posts\nประกาศงาน" as job_posts
+entity "chatbot_faqs\nฐานความรู้แชตบอต" as chatbot_faqs
+entity "chat_sessions\nห้องสนทนา" as chat_sessions
+entity "chat_messages\nข้อความสนทนา" as chat_messages
+entity "pages_content\nเนื้อหาหน้าสมาคม" as pages_content
+entity "contact_info\nข้อมูลติดต่อ" as contact_info
+
+admin_users |o--o{ members
+admin_users |o--o{ contents
+admin_users |o--o{ gallery_albums
+admin_users |o--o{ job_posts
+admin_users |o--o{ chatbot_faqs
+members ||--o{ event_registrations
+contents ||--o{ event_registrations
+contents |o--o{ gallery_albums
+gallery_albums ||--o{ gallery_photos
+members |o--o{ notable_alumni
+members |o--o{ committee_members
+members |o--o{ chat_sessions
+chat_sessions ||--o{ chat_messages
+pages_content -[hidden]- contact_info
+@enduml

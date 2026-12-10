@@ -1,0 +1,7 @@
+' ค่าร่วมของ ER Diagram ชุด v2
+skinparam linetype ortho
+skinparam nodesep 30
+skinparam ranksep 40
+hide circle
+hide methods
+hide empty members

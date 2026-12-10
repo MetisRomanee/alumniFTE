@@ -1,0 +1,40 @@
+@startuml sd-03-event-registration
+' Sequence: ลงทะเบียนเข้าร่วมกิจกรรม (UC-13)
+!include _a4.iuml
+autonumber
+hide footbox
+skinparam maxMessageSize 120
+
+actor "ศิษย์เก่า" as U
+boundary "หน้า\nกิจกรรม" as UI
+control "register\nAction" as C
+control "Event\nService" as S
+database "MySQL" as DB
+
+U -> UI : กด\n"ลงทะเบียน"
+UI -> C : register()
+activate C
+C -> C : ตรวจ session
+alt ยังไม่เข้าสู่ระบบ
+  C --> UI : ไป /login
+else เข้าสู่ระบบแล้ว
+  C -> S : register\nMember()
+  activate S
+  S -> DB : SELECT ...\nFOR UPDATE\n+ COUNT
+  activate DB
+  DB --> S : ที่นั่ง, วันปิดรับ
+  alt ปิดรับ/เต็ม/ซ้ำ
+    S -> DB : ROLLBACK
+    S --> C : error
+    C --> UI : แจ้งเหตุผล
+  else ลงทะเบียนได้
+    S -> DB : INSERT;\nCOMMIT
+    S --> C : สำเร็จ
+    C --> UI : revalidate
+    UI --> U : สำเร็จ
+  end
+  deactivate DB
+  deactivate S
+end
+deactivate C
+@enduml

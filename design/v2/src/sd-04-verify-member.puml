@@ -1,0 +1,31 @@
+@startuml sd-04-verify-member
+' Sequence: ตรวจสอบและยืนยันสถานะสมาชิก (UC-22)
+!include _a4.iuml
+autonumber
+hide footbox
+skinparam maxMessageSize 120
+
+actor "คณะกรรมการ" as U
+boundary "หน้ารอยืนยัน" as UI
+control "verifyMember\nAction" as C
+control "requireStaff()" as A
+database "MySQL" as DB
+
+U -> UI : เปิดหน้ารอยืนยัน
+UI -> DB : SELECT ... WHERE\nstatus = 'pending'
+DB --> UI : รายการรอยืนยัน
+U -> UI : กด "ยืนยัน" /\n"ปฏิเสธ" + เหตุผล
+UI -> C : verify(memberId,\ndecision, reason)
+activate C
+C -> A : ตรวจสิทธิ์\n(admin, committee)
+A --> C : ผ่าน
+alt ยืนยัน
+  C -> DB : UPDATE status =\n'verified', member_no
+else ปฏิเสธ
+  C -> DB : UPDATE status =\n'rejected', reason
+end
+DB --> C : affectedRows = 1
+C --> UI : revalidatePath()
+deactivate C
+UI --> U : แถวหายจากรายการ
+@enduml

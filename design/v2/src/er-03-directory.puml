@@ -1,0 +1,73 @@
+@startuml er-03-directory
+' ER ส่วนที่ 3: ศิษย์เก่าดีเด่น คณะกรรมการ ประกาศงาน และข้อมูลหน้าเว็บ
+!include _a4.iuml
+!include _er.iuml
+skinparam ranksep 25
+
+entity "notable_alumni\nศิษย์เก่าดีเด่น" as notable_alumni {
+  * **id** : INT <<PK>>
+  --
+  * name, role : VARCHAR(255)
+  * description : TEXT
+  image_path : VARCHAR(500)
+  graduation_year : VARCHAR(20)
+  award_year : SMALLINT
+  member_id : INT <<FK>>
+  * sort_order : INT
+}
+
+entity "committee_members\nคณะกรรมการสมาคม" as committee_members {
+  * **id** : INT <<PK>>
+  --
+  * full_name : VARCHAR(200)
+  * position : VARCHAR(150)
+  * term : VARCHAR(50)
+  image_path : VARCHAR(500)
+  phone, email
+  member_id : INT <<FK>>
+  * sort_order : INT
+  * is_current : TINYINT(1)
+}
+
+entity "job_posts\nประกาศรับสมัครงาน" as job_posts {
+  * **id** : INT <<PK>>
+  --
+  * title, company
+  location : VARCHAR(255)
+  * job_type : ENUM(...)
+  * description : TEXT
+  qualification : TEXT
+  salary : VARCHAR(100)
+  apply_url, contact
+  deadline : DATE
+  * is_published : TINYINT(1)
+  created_by : INT <<FK>>
+}
+
+entity "pages_content\nเนื้อหาหน้าสมาคม" as pages_content {
+  * **id** : INT <<PK>>
+  --
+  * slug : VARCHAR(100) <<UQ>>
+  * title : VARCHAR(255)
+  * body : TEXT
+}
+
+entity "contact_info\nข้อมูลติดต่อ (1 แถว)" as contact_info {
+  * **id** : INT <<PK>> = 1
+  --
+  address : TEXT
+  phone, email
+  facebook_url, line_url
+  map_embed_url
+}
+
+entity "members\n(ภาพ er-01)" as members
+entity "admin_users\n(ภาพ er-01)" as admin_users
+
+members |o--o{ notable_alumni
+members |o--o{ committee_members
+admin_users |o--o{ job_posts
+notable_alumni -[hidden]down- admin_users
+committee_members -[hidden]down- pages_content
+pages_content -[hidden]down- contact_info
+@enduml

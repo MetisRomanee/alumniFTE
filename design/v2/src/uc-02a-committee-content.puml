@@ -1,0 +1,27 @@
+@startuml uc-02a-committee-content
+' Use Case: คณะกรรมการ — จัดการเนื้อหาเว็บไซต์ (ขอบเขต 5.2 ส่วนที่ 1)
+!include _a4.iuml
+left to right direction
+
+actor "คณะกรรมการสมาคม\n(Committee)" as Committee
+
+rectangle "ระบบหลังบ้าน (Back Office)" {
+  usecase "UC-21\nจัดการข้อมูลทั่วไปของสมาคม" as UC21
+  usecase "UC-25\nจัดการข่าวสารและประกาศ" as UC25
+  usecase "UC-26\nจัดการกิจกรรม" as UC26
+  usecase "UC-26.1\nตรวจสอบรายชื่อผู้ลงทะเบียน" as UC261
+  usecase "UC-27\nจัดการทุนการศึกษา" as UC27
+  usecase "UC-28\nจัดการคลังภาพกิจกรรม" as UC28
+  usecase "UC-31\nจัดการศิษย์เก่าดีเด่น\nและคณะกรรมการ" as UC31
+  usecase "UC-32\nจัดการประกาศรับสมัครงาน" as UC32
+}
+
+Committee -- UC21
+Committee -- UC25
+Committee -- UC26
+Committee -- UC27
+Committee -- UC28
+Committee -- UC31
+Committee -- UC32
+UC26 <.left. UC261 : <<extend>>
+@enduml

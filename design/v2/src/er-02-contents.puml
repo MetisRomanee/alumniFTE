@@ -1,0 +1,73 @@
+@startuml er-02-contents
+' ER ส่วนที่ 2: เนื้อหา กิจกรรม การลงทะเบียน และคลังภาพ
+!include _a4.iuml
+!include _er.iuml
+
+entity "contents\nข่าว / กิจกรรม / ทุน" as contents {
+  * **id** : INT <<PK>>
+  --
+  * type : ENUM(news, event,
+      scholarship)
+  * title : VARCHAR(255)
+  * excerpt : TEXT
+  content : TEXT
+  category, tag : VARCHAR(100)
+  * featured : TINYINT(1)
+  * views : INT
+  item_date, end_date : DATE
+  event_time : VARCHAR(50)
+  location : VARCHAR(255)
+  * registration_open : TINYINT(1)
+  capacity : INT
+  registration_deadline : DATE
+  amount : VARCHAR(255)
+  eligibility : TEXT
+  application_url, image_path
+  * sort_order : INT
+  created_by : INT <<FK>>
+  created_at, updated_at
+}
+
+entity "event_registrations\nการลงทะเบียนกิจกรรม" as event_registrations {
+  * **id** : INT <<PK>>
+  --
+  * content_id : INT <<FK>>
+  * member_id : INT <<FK>>
+  * status : ENUM(registered,
+      cancelled, attended)
+  note : VARCHAR(500)
+  registered_at, updated_at
+  ..
+  UQ (content_id, member_id)
+}
+
+entity "gallery_albums\nอัลบั้มภาพ" as gallery_albums {
+  * **id** : INT <<PK>>
+  --
+  * title : VARCHAR(255)
+  description : TEXT
+  album_date : DATE
+  content_id : INT <<FK>>
+  cover_image : VARCHAR(500)
+  * sort_order : INT
+  created_by : INT <<FK>>
+}
+
+entity "gallery_photos\nภาพในอัลบั้ม" as gallery_photos {
+  * **id** : INT <<PK>>
+  --
+  * album_id : INT <<FK>>
+  * image_path : VARCHAR(500)
+  caption : VARCHAR(255)
+  * sort_order : INT
+}
+
+entity "members\n(ภาพ er-01)" as members
+entity "admin_users\n(ภาพ er-01)" as admin_users
+
+admin_users |o-left-o{ contents
+contents ||-right-o{ event_registrations
+members ||-up-o{ event_registrations
+contents |o-down-o{ gallery_albums
+gallery_albums ||-right-o{ gallery_photos
+@enduml

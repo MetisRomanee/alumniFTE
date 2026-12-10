@@ -1,0 +1,45 @@
+@startuml er-04-chatbot
+' ER ส่วนที่ 4: ระบบตอบกลับอัตโนมัติ
+!include _a4.iuml
+!include _er.iuml
+
+entity "chatbot_faqs\nฐานความรู้แชตบอต" as chatbot_faqs {
+  * **id** : INT <<PK>>
+  --
+  * question : VARCHAR(500)
+  * answer : TEXT
+  category : VARCHAR(100)
+  keywords : VARCHAR(500)
+  link_url : VARCHAR(500)
+  * is_active : TINYINT(1)
+  * sort_order : INT
+  updated_by : INT <<FK>>
+}
+
+entity "chat_sessions\nห้องสนทนา" as chat_sessions {
+  * **id** : INT <<PK>>
+  --
+  * session_key : CHAR(36) <<UQ>>
+  member_id : INT <<FK>>
+  started_at, last_active
+}
+
+entity "chat_messages\nข้อความสนทนา" as chat_messages {
+  * **id** : BIGINT <<PK>>
+  --
+  * session_id : INT <<FK>>
+  * role : ENUM(user, assistant)
+  * message : TEXT
+  * is_fallback : TINYINT(1)
+  * out_of_scope : TINYINT(1)
+  latency_ms : INT
+  created_at : TIMESTAMP
+}
+
+entity "members\n(ภาพ er-01)" as members
+entity "admin_users\n(ภาพ er-01)" as admin_users
+
+admin_users |o--o{ chatbot_faqs : แก้ไข >
+members |o--o{ chat_sessions : สนทนา >
+chat_sessions ||--o{ chat_messages : ประกอบด้วย >
+@enduml

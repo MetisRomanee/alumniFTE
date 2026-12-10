@@ -1,0 +1,31 @@
+@startuml cd-01c-directory
+' Class Diagram ส่วนที่ 3: ศิษย์เก่าดีเด่น คณะกรรมการ ประกาศงาน
+!include _a4.iuml
+hide circle
+hide empty members
+
+class NotableAlumni {
+  - name : String
+  - role : String
+  - awardYear : int
+}
+class CommitteeMember {
+  - fullName : String
+  - position : String
+  - term : String
+  - isCurrent : boolean
+}
+class JobPost {
+  - title : String
+  - company : String
+  - jobType : String
+  - deadline : Date
+  + isOpen() : boolean
+}
+class Member <<ภาพ cd-01a>>
+class AdminUser <<ภาพ cd-01a>>
+
+NotableAlumni "0..*" --> "0..1" Member
+CommitteeMember "0..*" --> "0..1" Member
+AdminUser "1" -- "0..*" JobPost : posts >
+@enduml

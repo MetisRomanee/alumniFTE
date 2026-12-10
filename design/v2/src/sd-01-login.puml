@@ -1,0 +1,34 @@
+@startuml sd-01-login
+' Sequence: เข้าสู่ระบบ (UC-09)
+!include _a4.iuml
+autonumber
+hide footbox
+skinparam maxMessageSize 120
+
+actor "ศิษย์เก่า" as U
+boundary "LoginForm" as UI
+control "loginAction" as C
+control "memberAuth" as A
+database "MySQL" as DB
+
+U -> UI : กรอกรหัสนักศึกษา\nและรหัสผ่าน
+UI -> C : submit(studentId,\npassword)
+activate C
+C -> DB : SELECT ... FROM members\nWHERE student_id = ?
+activate DB
+DB --> C : ข้อมูลสมาชิก / ไม่พบ
+deactivate DB
+alt ไม่พบ หรือรหัสผ่านผิด
+  C --> UI : error
+  UI --> U : แจ้ง "รหัสไม่ถูกต้อง"
+else รหัสผ่านถูกต้อง (bcrypt)
+  C -> A : createSession\n(memberId, role)
+  activate A
+  A -> A : ลงนาม JWT\n(HS256)
+  A --> C : Set-Cookie\n(HttpOnly)
+  deactivate A
+  C --> UI : redirect("/profile")
+  UI --> U : แสดงหน้าโปรไฟล์
+end
+deactivate C
+@enduml

@@ -1,0 +1,39 @@
+@startuml sd-02-chatbot
+' Sequence: แชตบอตตอบคำถามแบบอ้างอิงฐานข้อมูล (RAG) (UC-41 ถึง UC-47)
+!include _a4.iuml
+autonumber
+hide footbox
+skinparam maxMessageSize 120
+
+actor "ผู้ใช้" as U
+boundary "Chat\nWidget" as W
+control "/api/chat" as API
+control "Chat\nService" as S
+database "MySQL" as DB
+participant "Gemini" as G
+
+U -> W : พิมพ์คำถาม
+W -> API : POST
+activate API
+API -> S : answer()
+activate S
+S -> DB : ค้น FAQ ข่าว\nกิจกรรม ทุน
+DB --> S : context
+opt เข้าสู่ระบบแล้ว
+  S -> DB : สถานะ\nของตนเอง
+  DB --> S : ข้อมูล
+end
+S -> G : generate\nContent()
+alt สำเร็จ
+  G --> S : คำตอบ
+else ล้มเหลว
+  G --> S : error
+  S -> S : ข้อความ\nสำรอง
+end
+S -> DB : INSERT\nประวัติ
+S --> API : reply, links
+deactivate S
+API --> W : 200 OK
+deactivate API
+W --> U : คำตอบ\n+ ลิงก์\n+ คำเตือน
+@enduml
