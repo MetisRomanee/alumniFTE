@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><title>ผู้ใช้และสิทธิ์</title>
+<script src="../../tools/mockup-kit/kit.js"></script></head>
+<body class="bg-surface-subtle text-on-surface">
+<div class="flex min-h-screen"><div data-admin-sidebar="/admin/users" data-role="admin"></div>
+<main class="flex-1 p-8">
+  <div class="flex items-center justify-between mb-6">
+    <div><h1 class="font-heading text-2xl font-bold">จัดการบัญชีผู้ใช้และกำหนดสิทธิ์</h1><p class="text-sm text-on-surface-variant">เฉพาะผู้ดูแลระบบ · บัญชีศิษย์เก่าจัดการที่เมนูทะเบียนศิษย์เก่า</p></div>
+    <button class="flex items-center gap-1 px-4 py-2 rounded-lg bg-primary text-white text-sm font-semibold"><span class="material-symbols-outlined text-xl">person_add</span>เพิ่มเจ้าหน้าที่</button>
+  </div>
+  <div class="grid grid-cols-[1fr_400px] gap-4">
+    <div class="bg-white rounded-2xl border border-border-light overflow-hidden">
+      <table class="w-full text-sm"><thead class="bg-surface-container-low text-left text-on-surface-variant"><tr><th class="p-4">ชื่อผู้ใช้</th><th>ชื่อ-นามสกุล</th><th>บทบาท</th><th>เข้าสู่ระบบล่าสุด</th><th>สถานะ</th><th></th></tr></thead>
+      <tbody id="rows" class="divide-y divide-border-light"></tbody></table>
+    </div>
+    <section class="bg-white rounded-2xl border border-border-light p-5 text-sm h-fit">
+      <h2 class="font-bold mb-3">สิทธิ์ตามบทบาท</h2>
+      <table class="w-full"><thead class="text-on-surface-variant text-left"><tr><th class="py-2">สิทธิ์</th><th class="text-center">กรรมการ</th><th class="text-center">ผู้ดูแลระบบ</th></tr></thead>
+      <tbody id="perm" class="divide-y divide-border-light"></tbody></table>
+    </section>
+  </div>
+</main></div>
+<script>
+  const RB={admin:["ผู้ดูแลระบบ","bg-tertiary text-white"],committee:["กรรมการ","bg-secondary-container text-on-secondary-container"]};
+  document.getElementById("rows").innerHTML=[["admin","ผู้ดูแลระบบหลัก","admin","วันนี้ 09:12",1],["committee01","กรรมการ (ตัวอย่าง) 1","committee","เมื่อวาน",1],["committee02","กรรมการ (ตัวอย่าง) 2","committee","3 วันที่แล้ว",1],["secretary","เลขานุการ (ตัวอย่าง)","committee","2 สัปดาห์ที่แล้ว",1],["former01","กรรมการวาระก่อน","committee","8 เดือนที่แล้ว",0]]
+   .map(r=>`<tr class="${r[4]?"":"opacity-60"}"><td class="p-4 font-mono">${r[0]}</td><td>${r[1]}</td><td><span class="px-2 py-0.5 rounded-full text-xs font-bold ${RB[r[2]][1]}">${RB[r[2]][0]}</span></td><td class="text-on-surface-variant">${r[3]}</td>
+   <td>${r[4]?'<span class="text-primary font-medium">ใช้งาน</span>':'<span class="text-on-surface-variant">ระงับ</span>'}</td><td class="pr-4 text-right"><span class="material-symbols-outlined text-on-surface-variant">more_vert</span></td></tr>`).join("");
+  const ok='<span class="material-symbols-outlined text-primary fill">check_circle</span>', no='<span class="material-symbols-outlined text-outline-variant">remove</span>';
+  document.getElementById("perm").innerHTML=[["จัดการเนื้อหา กิจกรรม ทุน คลังภาพ งาน",1,1],["ยืนยันสมาชิก / จัดการทะเบียน",1,1],["ส่งออก Excel",1,1],["ดูรายงานสถิติ",1,1],["จัดการ FAQ แชตบอต / ดูประวัติ",1,1],["จัดการบัญชีผู้ใช้และสิทธิ์",0,1],["ตั้งค่าระบบ",0,1]]
+   .map(([p,c,a])=>`<tr><td class="py-2.5">${p}</td><td class="text-center">${c?ok:no}</td><td class="text-center">${a?ok:no}</td></tr>`).join("");
+</script>
+</body></html>

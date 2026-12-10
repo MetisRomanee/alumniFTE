@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="fullpage" content="false"><title>Chat Widget บนหน้าเว็บ</title>
+<script src="../../tools/mockup-kit/kit.js"></script>
+<style>@media (max-width:640px){#chat{inset:0!important;width:100%!important;height:100vh!important;border-radius:0!important;max-width:none!important}#fab{display:none!important}}</style></head>
+<body class="bg-surface text-on-surface">
+<div data-user-nav="/" ></div>
+<header class="relative bg-gradient-to-br from-primary to-primary-container text-white">
+  <div class="max-w-[1280px] mx-auto px-6 py-24">
+    <h1 class="font-heading text-4xl md:text-5xl font-bold max-w-2xl leading-tight">เครือข่ายศิษย์เก่าคณะครุศาสตร์อุตสาหกรรม มจพ.</h1>
+    <p class="mt-4 max-w-xl text-white/85">ศูนย์กลางข่าวสาร กิจกรรม และการเชื่อมโยงรุ่นพี่-รุ่นน้อง</p>
+  </div>
+</header>
+<section class="max-w-[1280px] mx-auto px-6 py-10 grid md:grid-cols-3 gap-6">
+  <div class="h-48 rounded-2xl bg-white border border-border-light"></div><div class="h-48 rounded-2xl bg-white border border-border-light"></div><div class="h-48 rounded-2xl bg-white border border-border-light"></div>
+</section>
+
+<!-- Chat widget ที่เปิดอยู่ (บนมือถือขยายเต็มจอ) -->
+<div id="chat" class="fixed bottom-24 right-6 z-40 w-[384px] h-[520px] bg-white rounded-2xl shadow-2xl border border-border-light flex flex-col overflow-hidden">
+  <div class="bg-primary text-white px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2"><span class="h-8 w-8 rounded-full bg-white/15 flex items-center justify-center"><span class="material-symbols-outlined text-xl">smart_toy</span></span>
+      <div><p class="font-bold text-sm leading-tight">ผู้ช่วยสมาคมศิษย์เก่า</p><p class="text-[11px] text-on-primary-container">ตอบอัตโนมัติ 24 ชั่วโมง</p></div></div>
+    <span class="material-symbols-outlined">close</span></div>
+  <div class="flex-1 px-4 py-3 space-y-3 bg-surface-subtle text-sm">
+    <div class="flex gap-2"><span class="h-7 w-7 shrink-0 rounded-full bg-primary text-white flex items-center justify-center"><span class="material-symbols-outlined text-base">smart_toy</span></span><div class="bg-white border border-border-light rounded-2xl rounded-tl-sm px-3 py-2">สวัสดีครับ สอบถามเรื่องสมาชิก กิจกรรม หรือทุนการศึกษาได้เลยครับ</div></div>
+    <div class="flex justify-end"><div class="bg-primary text-white rounded-2xl rounded-br-sm px-3 py-2">ทุนการศึกษาตอนนี้เปิดรับอะไรบ้าง</div></div>
+    <div class="flex gap-2"><span class="h-7 w-7 shrink-0 rounded-full bg-primary text-white flex items-center justify-center"><span class="material-symbols-outlined text-base">smart_toy</span></span><div class="bg-white border border-border-light rounded-2xl rounded-tl-sm px-3 py-2">ขณะนี้มีทุนที่เปิดรับ 2 ทุนครับ<br>- ทุนเรียนดีสมาคมศิษย์เก่า (ตัวอย่าง) ปิดรับ 31 ม.ค. 2570<br>- ทุนช่วยเหลือการศึกษา (ตัวอย่าง) ปิดรับ 15 ก.พ. 2570
+      <a class="mt-2 flex items-center gap-1 rounded-lg bg-green-50 border border-green-200 px-3 py-2 text-primary font-semibold text-xs"><span class="material-symbols-outlined text-base">link</span>ดูทุนการศึกษาทั้งหมด</a></div></div>
+  </div>
+  <div class="px-4 py-1.5 text-[11px] text-on-surface-variant bg-white border-t border-border-light">คำตอบอาจคลาดเคลื่อน โปรดตรวจสอบข้อมูลสำคัญกับคณะกรรมการ</div>
+  <div class="p-3 flex gap-2 border-t border-border-light"><input class="flex-1 px-3 py-2 rounded-full border border-border-light text-sm" placeholder="พิมพ์คำถามของคุณ..."><button class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center"><span class="material-symbols-outlined text-xl">send</span></button></div>
+</div>
+<button id="fab" class="fixed bottom-6 right-6 h-14 w-14 rounded-full bg-primary text-white shadow-lg flex items-center justify-center z-40"><span class="material-symbols-outlined text-3xl">close</span></button>
+</body></html>

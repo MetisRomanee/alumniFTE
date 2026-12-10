@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><title>ทำเนียบศิษย์เก่า</title>
+<script src="../../tools/mockup-kit/kit.js"></script></head>
+<body class="bg-surface text-on-surface">
+<div data-user-nav="/notable-alumni" data-member="สมชาย"></div>
+<header class="bg-primary-container text-white"><div class="max-w-[1280px] mx-auto px-6 py-10">
+  <p class="text-sm text-on-primary-container">หน้าแรก / ศิษย์เก่า / ทำเนียบศิษย์เก่า</p>
+  <h1 class="font-heading text-3xl md:text-4xl font-bold mt-2">ค้นหาทำเนียบศิษย์เก่า</h1>
+  <p class="mt-2 text-white/85 flex items-center gap-2"><span class="material-symbols-outlined text-base">lock</span>สำหรับสมาชิกที่ได้รับการยืนยันสถานะแล้วเท่านั้น</p>
+</div></header>
+
+<main class="max-w-[1280px] mx-auto px-4 md:px-6 py-8">
+  <form class="bg-white rounded-2xl border border-border-light shadow-sm p-5 grid md:grid-cols-[1.4fr_1fr_1fr_1.2fr_auto] gap-3 items-end text-sm">
+    <label>ชื่อ-นามสกุล<input class="mt-1 w-full border border-outline-variant rounded-lg px-3 py-2.5" placeholder="พิมพ์ชื่อหรือนามสกุล"></label>
+    <label>รุ่น<select class="mt-1 w-full border border-outline-variant rounded-lg px-3 py-2.5 bg-white"><option>45</option></select></label>
+    <label>ภาควิชา<select class="mt-1 w-full border border-outline-variant rounded-lg px-3 py-2.5 bg-white"><option>ทุกภาควิชา</option></select></label>
+    <label>สถานที่ทำงาน<input class="mt-1 w-full border border-outline-variant rounded-lg px-3 py-2.5" placeholder="เช่น วิทยาลัยเทคนิค"></label>
+    <button class="bg-primary text-white rounded-lg px-6 py-2.5 font-semibold flex items-center justify-center gap-1"><span class="material-symbols-outlined text-xl">search</span>ค้นหา</button>
+  </form>
+
+  <p class="text-sm text-on-surface-variant mt-6 mb-3">พบ <b class="text-on-surface">24</b> รายการ · รุ่น 45</p>
+  <div id="res" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  <div class="flex justify-center gap-2 mt-8 text-sm">
+    <span class="h-9 w-9 rounded-lg bg-primary text-white flex items-center justify-center">1</span>
+    <span class="h-9 w-9 rounded-lg border border-outline-variant flex items-center justify-center">2</span>
+    <span class="h-9 px-3 rounded-lg border border-outline-variant flex items-center">ถัดไป</span>
+  </div>
+
+  <h2 class="font-heading text-lg font-bold mt-12 mb-3">กรณีสมาชิกยังไม่ได้รับการยืนยัน</h2>
+  <div class="bg-secondary-container/30 border border-secondary-container rounded-2xl p-6 flex gap-4 items-start max-w-2xl">
+    <span class="material-symbols-outlined text-secondary text-3xl">hourglass_top</span>
+    <div><p class="font-bold">บัญชีของท่านอยู่ระหว่างรอยืนยันสถานะ</p>
+    <p class="text-sm text-on-surface-variant mt-1">ทำเนียบศิษย์เก่าเปิดให้ใช้เฉพาะสมาชิกที่คณะกรรมการยืนยันแล้ว โดยปกติใช้เวลา 3–5 วันทำการ</p></div>
+  </div>
+</main>
+<div data-user-footer></div>
+<script>
+  const N = [["กิตติ","ครู/อาจารย์","วิทยาลัยเทคนิค (ตัวอย่าง) ก","kitti@example.com"],["นภา","วิศวกร","บริษัท (ตัวอย่าง) จำกัด",null],["ธนพล","ข้าราชการ",null,null],["วราภรณ์","ครู/อาจารย์","โรงเรียน (ตัวอย่าง)","wara@example.com"],["ประเสริฐ","ธุรกิจส่วนตัว","ร้าน (ตัวอย่าง)",null],["อรุณี","พนักงานบริษัทเอกชน","บริษัท (ตัวอย่าง) มหาชน",null]];
+  const D = ["ภาควิชาคอมพิวเตอร์ศึกษา","ภาควิชาครุศาสตร์ไฟฟ้า","ภาควิชาครุศาสตร์เครื่องกล"];
+  document.getElementById("res").innerHTML = N.map(([n,o,w,e],i)=>`<div class="bg-white rounded-2xl border border-border-light p-5 flex gap-4 shadow-sm">
+    <div class="h-14 w-14 rounded-full bg-surface-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-3xl text-outline">person</span></div>
+    <div class="min-w-0 text-sm"><p class="font-bold text-base">${n} (นามสมมติ)</p><p class="text-on-surface-variant">รุ่น 45 · ${D[i%3]}</p>
+      <p class="mt-2 flex items-center gap-1"><span class="material-symbols-outlined text-base text-primary">work</span>${o}</p>
+      <p class="flex items-center gap-1 ${w?"":"text-outline italic"}"><span class="material-symbols-outlined text-base text-primary">apartment</span>${w||"ไม่เปิดเผย"}</p>
+      <p class="flex items-center gap-1 ${e?"":"text-outline italic"}"><span class="material-symbols-outlined text-base text-primary">mail</span>${e||"ไม่เปิดเผย"}</p></div></div>`).join("");
+</script>
+</body></html>

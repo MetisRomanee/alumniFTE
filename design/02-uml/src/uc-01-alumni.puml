@@ -1,0 +1,55 @@
+@startuml uc-01-alumni
+!include _style.iuml
+title Use Case Diagram — ระบบสำหรับบุคคลทั่วไปและศิษย์เก่า (ขอบเขต 5.1)
+left to right direction
+
+actor "บุคคลทั่วไป\n(Guest)" as Guest
+actor "ศิษย์เก่า\n(Alumni)" as Alumni
+Alumni -up-|> Guest
+
+rectangle "เว็บไซต์สมาคมศิษย์เก่าคณะครุศาสตร์อุตสาหกรรม มจพ." {
+  usecase "UC-01\nดูข้อมูลทั่วไปของสมาคม" as UC01
+  usecase "UC-02\nดูข่าวสารและประกาศ" as UC02
+  usecase "UC-03\nดูปฏิทินกิจกรรม" as UC03
+  usecase "UC-04\nดูคลังภาพกิจกรรม" as UC04
+  usecase "UC-05\nดูข้อมูลทุนการศึกษา" as UC05
+  usecase "UC-06\nดูทำเนียบศิษย์เก่าดีเด่น\nและคณะกรรมการ" as UC06
+  usecase "UC-07\nเปลี่ยนภาษา (ไทย/อังกฤษ)" as UC07
+  usecase "UC-14\nดูประกาศรับสมัครงาน" as UC14
+  usecase "UC-08\nสมัครสมาชิก" as UC08
+  usecase "UC-09\nเข้าสู่ระบบ" as UC09
+  usecase "UC-10\nจัดการข้อมูลส่วนตัว" as UC10
+  usecase "UC-11\nกำหนดการเปิดเผยข้อมูล" as UC11
+  usecase "UC-12\nค้นหาทำเนียบศิษย์เก่า" as UC12
+  usecase "UC-13\nลงทะเบียนเข้าร่วมกิจกรรม" as UC13
+  usecase "UC-13.1\nยกเลิกการลงทะเบียน" as UC131
+}
+
+Guest -- UC01
+Guest -- UC02
+Guest -- UC03
+Guest -- UC04
+Guest -- UC05
+Guest -- UC06
+Guest -- UC07
+Guest -- UC14
+Guest -- UC08
+
+Alumni -- UC09
+Alumni -- UC10
+Alumni -- UC12
+Alumni -- UC13
+
+UC11 .> UC10 : <<extend>>
+UC131 .> UC13 : <<extend>>
+
+note right of UC12
+  เฉพาะสมาชิกที่ได้รับ
+  การยืนยันสถานะแล้ว
+end note
+note right of UC10
+  เงื่อนไขก่อน (Pre-condition)
+  ของ UC-10, UC-12, UC-13:
+  ผู้ใช้เข้าสู่ระบบแล้ว (UC-09)
+end note
+@enduml

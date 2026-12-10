@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><title>กิจกรรมและผู้ลงทะเบียน</title>
+<script src="../../tools/mockup-kit/kit.js"></script></head>
+<body class="bg-surface-subtle text-on-surface">
+<div class="flex min-h-screen"><div data-admin-sidebar="/admin/events"></div>
+<main class="flex-1 p-8">
+  <p class="text-sm text-on-surface-variant">กิจกรรม / งานคืนสู่เหย้า 2570</p>
+  <div class="flex items-center justify-between mb-6 mt-1">
+    <h1 class="font-heading text-2xl font-bold">งานคืนสู่เหย้า ครุศาสตร์อุตสาหกรรม 2570</h1>
+    <div class="flex gap-2"><button class="px-4 py-2 rounded-lg border border-outline-variant bg-white text-sm">แก้ไขกิจกรรม</button><button class="flex items-center gap-1 px-4 py-2 rounded-lg border border-primary text-primary bg-white text-sm font-semibold"><span class="material-symbols-outlined text-xl">download</span>ส่งออกรายชื่อ (.xlsx)</button></div>
+  </div>
+
+  <div class="grid grid-cols-[1fr_340px] gap-4">
+    <div>
+      <div class="grid grid-cols-4 gap-3 mb-4" id="kpi"></div>
+      <div class="bg-white rounded-2xl border border-border-light overflow-hidden">
+        <div class="p-4 flex gap-3 border-b border-border-light text-sm"><div class="flex items-center gap-2 border border-outline-variant rounded-lg px-3 flex-1"><span class="material-symbols-outlined text-outline">search</span><input class="outline-none py-2 flex-1" placeholder="ค้นหาชื่อผู้ลงทะเบียน"></div><select class="border border-outline-variant rounded-lg px-3 bg-white"><option>สถานะ: ทั้งหมด</option></select></div>
+        <table class="w-full text-sm"><thead class="bg-surface-container-low text-left text-on-surface-variant"><tr><th class="p-4">#</th><th>ชื่อ-นามสกุล</th><th>รุ่น / ภาควิชา</th><th>หมายเหตุ</th><th>ลงทะเบียนเมื่อ</th><th>สถานะ</th></tr></thead>
+        <tbody id="rows" class="divide-y divide-border-light"></tbody></table>
+      </div>
+    </div>
+    <!-- ตั้งค่าการลงทะเบียน -->
+    <aside class="bg-white rounded-2xl border border-border-light p-5 h-fit text-sm">
+      <h2 class="font-bold mb-4">ตั้งค่าการลงทะเบียน</h2>
+      <div class="flex items-center justify-between py-2"><span>เปิดให้ลงทะเบียนผ่านเว็บ</span><span class="w-11 h-6 rounded-full bg-primary relative"><i class="absolute top-0.5 right-0.5 h-5 w-5 rounded-full bg-white"></i></span></div>
+      <label class="block mt-3">จำนวนที่รับ<input class="mt-1 w-full border border-outline-variant rounded-lg px-3 py-2" value="300"></label>
+      <label class="block mt-3">วันปิดลงทะเบียน<input class="mt-1 w-full border border-outline-variant rounded-lg px-3 py-2" value="20/01/2570"></label>
+      <label class="block mt-3">วันจัดงาน<input class="mt-1 w-full border border-outline-variant rounded-lg px-3 py-2" value="23/01/2570  17:00–21:00"></label>
+      <label class="block mt-3">สถานที่<input class="mt-1 w-full border border-outline-variant rounded-lg px-3 py-2" value="ลานอาคาร 44"></label>
+      <button class="w-full mt-5 bg-primary text-white rounded-lg py-2.5 font-semibold">บันทึก</button>
+    </aside>
+  </div>
+</main></div>
+<script>
+  document.getElementById("kpi").innerHTML=[["ลงทะเบียน","172"],["ยกเลิก","9"],["เข้าร่วมแล้ว","0"],["ที่นั่งคงเหลือ","128"]].map(([l,v])=>`<div class="bg-white rounded-xl border border-border-light p-4"><p class="text-xs text-on-surface-variant">${l}</p><p class="text-2xl font-bold">${v}</p></div>`).join("");
+  const S={r:["ลงทะเบียน","bg-green-50 text-primary"],c:["ยกเลิก","bg-surface-container text-on-surface-variant"]};
+  document.getElementById("rows").innerHTML=[["สมชาย ใจดี","45 · คอมพิวเตอร์ศึกษา","มา 2 ท่าน","8 ม.ค. 14:32","r"],["กิตติ (นามสมมติ)","45 · คอมพิวเตอร์ศึกษา","—","8 ม.ค. 10:05","r"],["มานะ (นามสมมติ)","40 · ครุศาสตร์ไฟฟ้า","แพ้อาหารทะเล","7 ม.ค. 20:11","r"],["วราภรณ์ (นามสมมติ)","48 · คอมพิวเตอร์ศึกษา","—","7 ม.ค. 18:47","c"],["ประเสริฐ (นามสมมติ)","42 · ครุศาสตร์เครื่องกล","—","7 ม.ค. 09:12","r"],["อรุณี (นามสมมติ)","49 · คอมพิวเตอร์ศึกษา","—","6 ม.ค. 21:30","r"]]
+   .map((r,i)=>`<tr><td class="p-4">${i+1}</td><td class="font-medium">${r[0]}</td><td>${r[1]}</td><td class="text-on-surface-variant">${r[2]}</td><td class="text-on-surface-variant">${r[3]}</td><td><span class="px-2 py-0.5 rounded-full text-xs font-semibold ${S[r[4]][1]}">${S[r[4]][0]}</span></td></tr>`).join("");
+</script>
+</body></html>

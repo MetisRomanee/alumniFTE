@@ -1,0 +1,41 @@
+@startuml sd-03-event-registration
+!include _style.iuml
+title Sequence Diagram — ลงทะเบียนเข้าร่วมกิจกรรม (UC-13)
+autonumber
+
+actor "ศิษย์เก่า" as U
+boundary "หน้ารายละเอียดกิจกรรม" as UI
+control "registerEventAction\n(Server Action)" as C
+control "EventService\n(lib/events.js)" as S
+database "MySQL" as DB
+
+U -> UI : กด "ลงทะเบียน"
+UI -> C : register(eventId, note)
+activate C
+C -> C : requireMember() — ตรวจ session
+alt ยังไม่เข้าสู่ระบบ
+  C --> UI : redirect("/login?next=/events/{id}")
+else เข้าสู่ระบบแล้ว
+  C -> S : registerMember(eventId, memberId, note)
+  activate S
+  S -> DB : BEGIN; SELECT capacity, registration_deadline\nFROM contents WHERE id = ? FOR UPDATE
+  activate DB
+  DB --> S : ข้อมูลกิจกรรม
+  S -> DB : SELECT COUNT(*) FROM event_registrations\nWHERE content_id = ? AND status = 'registered'
+  DB --> S : จำนวนผู้ลงทะเบียน
+  alt ปิดรับแล้ว / ที่นั่งเต็ม / ลงทะเบียนซ้ำ
+    S -> DB : ROLLBACK
+    S --> C : error พร้อมเหตุผล
+    C --> UI : แสดงข้อความแจ้งเหตุผล
+  else ลงทะเบียนได้
+    S -> DB : INSERT INTO event_registrations (...)\n; COMMIT
+    DB --> S : สำเร็จ
+    S --> C : registration
+    C --> UI : revalidatePath() + ผลสำเร็จ
+    UI --> U : แสดง "ลงทะเบียนสำเร็จ" และปุ่มยกเลิก
+  end
+  deactivate DB
+  deactivate S
+end
+deactivate C
+@enduml

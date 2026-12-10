@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><title>ปฏิทินกิจกรรม</title>
+<script src="../../tools/mockup-kit/kit.js"></script></head>
+<body class="bg-surface text-on-surface">
+<div data-user-nav="/events"></div>
+
+<header class="bg-primary-container text-white">
+  <div class="max-w-[1280px] mx-auto px-6 py-10">
+    <p class="text-sm text-on-primary-container">หน้าแรก / ปฏิทินกิจกรรม</p>
+    <h1 class="font-heading text-3xl md:text-4xl font-bold mt-2">ปฏิทินกิจกรรมของสมาคม</h1>
+    <p class="mt-2 text-white/85">ติดตามและลงทะเบียนเข้าร่วมกิจกรรมของสมาคมศิษย์เก่าได้ที่นี่</p>
+  </div>
+</header>
+
+<main class="max-w-[1280px] mx-auto px-4 md:px-6 py-8 grid lg:grid-cols-[1fr_360px] gap-8">
+  <!-- ปฏิทินรายเดือน -->
+  <section class="bg-white rounded-2xl border border-border-light shadow-sm p-4 md:p-6">
+    <div class="flex items-center justify-between mb-4">
+      <button class="h-10 w-10 rounded-full border border-outline-variant flex items-center justify-center"><span class="material-symbols-outlined">chevron_left</span></button>
+      <h2 class="font-heading text-xl md:text-2xl font-bold text-primary">มกราคม 2570</h2>
+      <button class="h-10 w-10 rounded-full border border-outline-variant flex items-center justify-center"><span class="material-symbols-outlined">chevron_right</span></button>
+    </div>
+    <div class="flex gap-2 mb-4 text-sm">
+      <button class="px-4 py-1.5 rounded-full bg-primary text-white">เดือน</button>
+      <button class="px-4 py-1.5 rounded-full border border-outline-variant">รายการ</button>
+    </div>
+    <div class="grid grid-cols-7 text-center text-xs md:text-sm font-semibold text-on-surface-variant border-b border-border-light pb-2">
+      <div class="text-kmutnb-red">อา</div><div>จ</div><div>อ</div><div>พ</div><div>พฤ</div><div>ศ</div><div>ส</div>
+    </div>
+    <div id="cal" class="grid grid-cols-7 gap-px bg-border-light mt-px"></div>
+    <div class="flex flex-wrap gap-4 mt-4 text-xs text-on-surface-variant">
+      <span class="flex items-center gap-1"><i class="h-3 w-3 rounded-full bg-primary inline-block"></i>เปิดลงทะเบียน</span>
+      <span class="flex items-center gap-1"><i class="h-3 w-3 rounded-full bg-secondary-container inline-block"></i>กิจกรรมทั่วไป</span>
+      <span class="flex items-center gap-1"><i class="h-3 w-3 rounded-full bg-outline inline-block"></i>ปิดรับแล้ว / จัดไปแล้ว</span>
+    </div>
+  </section>
+
+  <!-- รายการกิจกรรมที่กำลังจะมาถึง -->
+  <aside>
+    <h3 class="font-heading text-lg font-bold mb-4">กิจกรรมที่กำลังจะมาถึง</h3>
+    <div class="flex flex-col gap-4" id="list"></div>
+  </aside>
+</main>
+
+<div data-user-footer></div>
+<script>
+  const EVENTS = {
+    9:  ["ประชุมใหญ่สามัญประจำปี", "bg-secondary-container text-on-secondary-container"],
+    16: ["อบรมครูช่างยุคดิจิทัล", "bg-primary text-white"],
+    23: ["งานคืนสู่เหย้า 2570", "bg-primary text-white"],
+    30: ["มอบทุนการศึกษา", "bg-secondary-container text-on-secondary-container"],
+  };
+  const cal = document.getElementById("cal");
+  for (let i = 0; i < 5; i++) cal.insertAdjacentHTML("beforeend", '<div class="bg-surface-subtle h-16 md:h-24"></div>');
+  for (let d = 1; d <= 31; d++) {
+    const ev = EVENTS[d];
+    const today = d === 8;
+    cal.insertAdjacentHTML("beforeend",
+      `<div class="bg-white h-16 md:h-24 p-1 md:p-2 text-left">
+        <span class="text-xs md:text-sm ${today ? "inline-flex h-6 w-6 rounded-full bg-kmutnb-red text-white items-center justify-center font-bold" : ""}">${d}</span>
+        ${ev ? `<div class="mt-1 rounded px-1 py-0.5 text-[10px] md:text-xs font-medium truncate ${ev[1]}"><span class="hidden md:inline">${ev[0]}</span><span class="md:hidden">●</span></div>` : ""}
+      </div>`);
+  }
+  for (let i = 0; i < 6; i++) cal.insertAdjacentHTML("beforeend", '<div class="bg-surface-subtle h-16 md:h-24"></div>');
+
+  const LIST = [
+    ["16", "ม.ค.", "อบรมครูช่างยุคดิจิทัล: การสอนด้วย AI", "09:00–16:00 · ห้องประชุม อาคาร 52", "เหลือ 18 ที่", true],
+    ["23", "ม.ค.", "งานคืนสู่เหย้า ครุศาสตร์อุตสาหกรรม 2570", "17:00–21:00 · ลานอาคาร 44", "เหลือ 128 ที่", true],
+    ["30", "ม.ค.", "พิธีมอบทุนการศึกษาสมาคมฯ ประจำปี", "13:00–15:00 · หอประชุม มจพ.", "ไม่ต้องลงทะเบียน", false],
+  ];
+  document.getElementById("list").innerHTML = LIST.map(([d, m, t, meta, seat, reg]) =>
+    `<article class="bg-white rounded-xl border border-border-light p-4 flex gap-4 shadow-sm">
+      <div class="shrink-0 w-14 text-center rounded-lg bg-primary text-white py-2"><div class="text-xl font-bold leading-none">${d}</div><div class="text-xs">${m}</div></div>
+      <div class="min-w-0"><h4 class="font-semibold leading-snug">${t}</h4><p class="text-xs text-on-surface-variant mt-1">${meta}</p>
+        <div class="flex items-center gap-2 mt-2"><span class="text-xs px-2 py-0.5 rounded-full ${reg ? "bg-green-50 text-primary" : "bg-surface-container text-on-surface-variant"}">${seat}</span>
+        ${reg ? '<a class="text-xs font-semibold text-primary underline">ดูรายละเอียด / ลงทะเบียน</a>' : ""}</div></div>
+    </article>`).join("");
+</script>
+</body></html>

@@ -1,0 +1,71 @@
+@startuml arch-01-components
+!include ../../02-uml/src/_style.iuml
+skinparam componentStyle uml2
+skinparam ComponentBackgroundColor #F4F8F5
+skinparam ComponentBorderColor #222222
+skinparam NodeBackgroundColor #FFFFFF
+skinparam FolderBackgroundColor #FFFFFF
+title Component Diagram — สถาปัตยกรรมระบบแบบแบ่งชั้น (Layered Architecture)
+
+actor "ผู้ใช้งาน\n(Guest / Alumni / Committee / Admin)" as User
+
+node "เบราว์เซอร์ (Client)" {
+  [หน้าเว็บ React\n(Client Components)] as CC
+  [ChatWidget] as CW
+}
+
+node "เว็บเซิร์ฟเวอร์ Node.js (Next.js 16)" {
+  [proxy.js\n(ตรวจ session / สิทธิ์ก่อนเข้า /admin)] as MW
+  package "Presentation Layer" {
+    [Server Components\napp/(pages), app/admin] as SC
+  }
+  package "API Layer (Backend)" {
+    [REST API\napp/api/v1/* (Route Handlers)] as API
+    [Server Actions\nactions.js ของแต่ละหน้า] as SA
+  }
+  package "Business Logic Layer (lib/)" {
+    [AuthService\nauth.js, memberAuth.js] as AUTH
+    [MemberService\nmembers.js] as MEM
+    [EventService\nevents.js] as EVT
+    [ContentService\nadmin/crud.js] as CNT
+    [ChatService\nchatbot/context.js] as CHAT
+    [ExportService\nexport-excel.js] as XLS
+    [UploadService\nuploads.js] as UP
+  }
+  package "Data Access Layer" {
+    [db.js\n(mysql2 connection pool,\nparameterized query)] as DAL
+  }
+  [GeminiClient\nchatbot/gemini.js] as GC
+}
+
+database "MySQL / MariaDB\nalumni_fte" as DB
+folder "public/uploads\n(ไฟล์รูปภาพ)" as FS
+cloud "Google Gemini API" as GEM
+
+User --> CC : HTTPS
+CC --> MW : HTTP request
+CW --> API : POST /api/v1/chat (JSON)
+MW --> SC
+MW --> SA
+SC --> MEM
+SC --> EVT
+SC --> CNT
+SA --> AUTH
+SA --> MEM
+SA --> EVT
+SA --> CNT
+SA --> UP
+API --> CHAT
+API --> XLS
+API --> AUTH
+CHAT --> GC
+GC --> GEM : HTTPS + API Key\n(เก็บใน .env ฝั่งเซิร์ฟเวอร์)
+AUTH --> DAL
+MEM --> DAL
+EVT --> DAL
+CNT --> DAL
+CHAT --> DAL
+XLS --> DAL
+DAL --> DB : TCP 3306
+UP --> FS
+@enduml

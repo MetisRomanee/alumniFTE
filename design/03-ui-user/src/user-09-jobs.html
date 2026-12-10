@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><title>ประกาศรับสมัครงาน</title>
+<script src="../../tools/mockup-kit/kit.js"></script></head>
+<body class="bg-surface text-on-surface">
+<div data-user-nav="/jobs"></div>
+<header class="bg-primary-container text-white"><div class="max-w-[1280px] mx-auto px-6 py-10">
+  <p class="text-sm text-on-primary-container">หน้าแรก / ประกาศงาน</p>
+  <h1 class="font-heading text-3xl md:text-4xl font-bold mt-2">ประกาศรับสมัครงานและโอกาสทางวิชาชีพ</h1>
+  <p class="mt-2 text-white/85">ตำแหน่งงานจากเครือข่ายศิษย์เก่าและหน่วยงานพันธมิตร</p>
+</div></header>
+
+<main class="max-w-[1280px] mx-auto px-4 md:px-6 py-8 grid lg:grid-cols-[260px_1fr] gap-8">
+  <aside class="bg-white rounded-2xl border border-border-light p-5 h-fit text-sm">
+    <div class="flex items-center gap-2 border border-outline-variant rounded-lg px-3 py-2"><span class="material-symbols-outlined text-outline">search</span><input class="outline-none flex-1" placeholder="ตำแหน่ง / หน่วยงาน"></div>
+    <p class="font-bold mt-5 mb-2">ประเภทงาน</p>
+    <div id="types" class="flex flex-col gap-2"></div>
+    <p class="font-bold mt-5 mb-2">จังหวัด</p>
+    <select class="w-full border border-outline-variant rounded-lg px-3 py-2 bg-white"><option>ทั้งหมด</option></select>
+  </aside>
+  <section>
+    <p class="text-sm text-on-surface-variant mb-3">เปิดรับอยู่ <b class="text-on-surface">5</b> ตำแหน่ง</p>
+    <div id="jobs" class="flex flex-col gap-4"></div>
+  </section>
+</main>
+<div data-user-footer></div>
+<script>
+  document.getElementById("types").innerHTML = [["ครู / อาจารย์",true],["งานประจำ",true],["สัญญาจ้าง",false],["ฝึกงาน",false],["พาร์ทไทม์",false]].map(([t,c])=>`<label class="flex items-center gap-2"><span class="h-4 w-4 rounded border ${c?"bg-primary border-primary":"border-outline"} inline-flex items-center justify-center">${c?'<span class="material-symbols-outlined text-white text-xs">check</span>':""}</span>${t}</label>`).join("");
+  const J = [["ครูผู้สอนสาขาไฟฟ้ากำลัง","วิทยาลัยเทคนิค (ตัวอย่าง)","นนทบุรี","ครู / อาจารย์","ตามโครงสร้าง","31 ม.ค. 2570",true],
+             ["วิศวกรระบบอัตโนมัติ (PLC)","บริษัท (ตัวอย่าง) จำกัด","ชลบุรี","งานประจำ","35,000–45,000","15 ก.พ. 2570",false],
+             ["ครูคอมพิวเตอร์ (อัตราจ้าง)","โรงเรียน (ตัวอย่าง)","กรุงเทพฯ","สัญญาจ้าง","18,000","20 ม.ค. 2570",false],
+             ["นักพัฒนาสื่อการเรียนรู้ดิจิทัล","สถาบัน (ตัวอย่าง)","กรุงเทพฯ","งานประจำ","30,000+","28 ก.พ. 2570",false],
+             ["ผู้ช่วยวิจัยด้านอาชีวศึกษา","หน่วยงาน (ตัวอย่าง)","ปทุมธานี","สัญญาจ้าง","25,000","10 ก.พ. 2570",false]];
+  document.getElementById("jobs").innerHTML = J.map(([t,c,p,ty,s,d,hot])=>`<article class="bg-white rounded-2xl border border-border-light shadow-sm p-5 flex flex-col md:flex-row md:items-center gap-4">
+    <div class="h-14 w-14 rounded-xl bg-green-50 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-primary text-3xl">work</span></div>
+    <div class="flex-1 min-w-0"><div class="flex items-center gap-2 flex-wrap"><h3 class="font-bold text-lg">${t}</h3>${hot?'<span class="text-xs px-2 py-0.5 rounded-full bg-kmutnb-red text-white">ใกล้ปิดรับ</span>':""}</div>
+      <p class="text-sm text-on-surface-variant">${c}</p>
+      <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-on-surface-variant mt-2"><span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">location_on</span>${p}</span><span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">category</span>${ty}</span><span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">payments</span>${s}</span></div></div>
+    <div class="flex md:flex-col items-center md:items-end gap-2 justify-between"><span class="text-xs text-on-surface-variant">ปิดรับ ${d}</span><button class="bg-primary text-white rounded-lg px-5 py-2 text-sm font-semibold">ดูรายละเอียด</button></div></article>`).join("");
+</script>
+</body></html>

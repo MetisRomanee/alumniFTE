@@ -1,0 +1,109 @@
+@startuml er-diagram-overview
+!include ../../02-uml/src/_style.iuml
+skinparam linetype ortho
+skinparam nodesep 25
+skinparam ranksep 35
+skinparam defaultFontSize 18
+skinparam ArrowFontSize 16
+hide circle
+hide methods
+title ER Diagram ภาพรวม (แสดงเฉพาะคีย์) — รายละเอียดทุกฟิลด์ดูพจนานุกรมข้อมูล
+
+entity "admin_users\nบัญชีเจ้าหน้าที่" as admin_users {
+  * **id** : INT <<PK>>
+}
+
+entity "members\nสมาชิกศิษย์เก่า" as members {
+  * **id** : INT <<PK>>
+  --
+  verified_by : INT <<FK>>
+}
+
+entity "contents\nข่าว / กิจกรรม / ทุน" as contents {
+  * **id** : INT <<PK>>
+  --
+  created_by : INT <<FK>>
+}
+
+entity "event_registrations\nการลงทะเบียนกิจกรรม" as event_registrations {
+  * **id** : INT <<PK>>
+  --
+  * content_id : INT <<FK>>
+  * member_id : INT <<FK>>
+}
+
+entity "gallery_albums\nอัลบั้มภาพ" as gallery_albums {
+  * **id** : INT <<PK>>
+  --
+  content_id : INT <<FK>>
+  created_by : INT <<FK>>
+}
+
+entity "gallery_photos\nภาพในอัลบั้ม" as gallery_photos {
+  * **id** : INT <<PK>>
+  --
+  * album_id : INT <<FK>>
+}
+
+entity "notable_alumni\nศิษย์เก่าดีเด่น" as notable_alumni {
+  * **id** : INT <<PK>>
+  --
+  member_id : INT <<FK>>
+}
+
+entity "committee_members\nคณะกรรมการสมาคม" as committee_members {
+  * **id** : INT <<PK>>
+  --
+  member_id : INT <<FK>>
+}
+
+entity "job_posts\nประกาศรับสมัครงาน" as job_posts {
+  * **id** : INT <<PK>>
+  --
+  created_by : INT <<FK>>
+}
+
+entity "chatbot_faqs\nฐานความรู้แชตบอต" as chatbot_faqs {
+  * **id** : INT <<PK>>
+  --
+  updated_by : INT <<FK>>
+}
+
+entity "chat_sessions\nห้องสนทนา" as chat_sessions {
+  * **id** : INT <<PK>>
+  --
+  member_id : INT <<FK>>
+}
+
+entity "chat_messages\nข้อความสนทนา" as chat_messages {
+  * **id** : BIGINT <<PK>>
+  --
+  * session_id : INT <<FK>>
+}
+
+entity "pages_content\nเนื้อหาหน้าสมาคม" as pages_content {
+  * **id** : INT <<PK>>
+}
+
+entity "contact_info\nข้อมูลติดต่อ (1 แถว)" as contact_info {
+  * **id** : INT <<PK>> = 1
+}
+
+admin_users |o--o{ members : ยืนยัน >
+admin_users |o--o{ contents : สร้าง >
+admin_users |o--o{ gallery_albums : สร้าง >
+admin_users |o--o{ job_posts : ประกาศ >
+admin_users |o--o{ chatbot_faqs : แก้ไข >
+
+members ||--o{ event_registrations : ลงทะเบียน >
+contents ||--o{ event_registrations : มีผู้ลงทะเบียน >
+contents |o--o{ gallery_albums : มีอัลบั้ม >
+gallery_albums ||--o{ gallery_photos : ประกอบด้วย >
+
+members |o--o{ notable_alumni : ได้รับยกย่อง >
+members |o--o{ committee_members : ดำรงตำแหน่ง >
+members |o--o{ chat_sessions : สนทนา >
+chat_sessions ||--o{ chat_messages : ประกอบด้วย >
+
+pages_content -[hidden]- contact_info
+@enduml

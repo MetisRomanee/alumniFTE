@@ -1,0 +1,45 @@
+@startuml sd-02-chatbot
+!include _style.iuml
+title Sequence Diagram — แชตบอตตอบคำถามแบบอ้างอิงฐานข้อมูล (RAG) (UC-41 ถึง UC-47)
+autonumber
+
+actor "ผู้ใช้งาน" as U
+boundary "ChatWidget" as W
+control "POST /api/chat\n(Route Handler)" as API
+control "ChatService\n(lib/chatbot)" as S
+database "MySQL" as DB
+participant "Gemini API\n<<external>>" as G
+
+U -> W : พิมพ์คำถาม แล้วกดส่ง
+W -> API : POST {message, history, sessionKey}
+activate API
+API -> API : ตรวจข้อความ (ไม่ว่าง, ≤ 1,000 ตัวอักษร)\nและอ่าน session ผู้ใช้ (ถ้ามี)
+API -> S : answer(message, history, member?)
+activate S
+S -> DB : ค้น FAQ ข่าว กิจกรรม ทุน ที่เกี่ยวข้องกับคำถาม
+activate DB
+DB --> S : ข้อมูลอ้างอิง (context)
+deactivate DB
+opt ผู้ใช้เข้าสู่ระบบแล้ว
+  S -> DB : SELECT สถานะสมาชิกและการลงทะเบียน\nWHERE member_id = :ตนเอง
+  activate DB
+  DB --> S : ข้อมูลของผู้ใช้คนนี้เท่านั้น
+  deactivate DB
+end
+S -> S : ประกอบ systemPrompt (ขอบเขตสมาคม\n+ context + รายการลิงก์หน้าเว็บ)
+S -> G : generateContent(systemPrompt, history, message)
+activate G
+alt สำเร็จ
+  G --> S : ข้อความคำตอบ
+else ล้มเหลว / เกินโควตา
+  G --> S : error
+  S -> S : ใช้ข้อความสำรอง + ช่องทางติดต่อกรรมการ
+end
+deactivate G
+S -> DB : INSERT chat_messages (user, assistant)
+S --> API : reply, links[]
+deactivate S
+API --> W : 200 {reply, links}
+deactivate API
+W --> U : แสดงคำตอบ ลิงก์ที่เกี่ยวข้อง\nและข้อความเตือนให้ตรวจสอบกับกรรมการ
+@enduml

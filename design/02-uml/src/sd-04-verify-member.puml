@@ -1,0 +1,32 @@
+@startuml sd-04-verify-member
+!include _style.iuml
+title Sequence Diagram — ตรวจสอบและยืนยันสถานะสมาชิก (UC-22)
+autonumber
+
+actor "คณะกรรมการสมาคม" as U
+boundary "หน้ารอยืนยันสมาชิก\n(/admin/members/verify)" as UI
+control "verifyMemberAction\n(Server Action)" as C
+control "requireStaff()\n(lib/auth.js)" as A
+database "MySQL" as DB
+
+U -> UI : เปิดหน้ารายการรอยืนยัน
+UI -> DB : SELECT ... FROM members WHERE status = 'pending'
+DB --> UI : รายการสมาชิกที่รอยืนยัน
+UI --> U : แสดงตารางพร้อมปุ่ม ยืนยัน / ปฏิเสธ
+U -> UI : กด "ยืนยัน" หรือ "ปฏิเสธ" (พร้อมเหตุผล)
+UI -> C : verify(memberId, decision, reason)
+activate C
+C -> A : ตรวจสิทธิ์ (role ∈ {admin, committee})
+activate A
+A --> C : ผ่าน
+deactivate A
+alt decision = verified
+  C -> DB : UPDATE members SET status='verified',\nmember_no = ?, verified_by = ?, verified_at = NOW()
+else decision = rejected
+  C -> DB : UPDATE members SET status='rejected',\nreject_reason = ?, verified_by = ?, verified_at = NOW()
+end
+DB --> C : affectedRows = 1
+C --> UI : revalidatePath() + แจ้งผลสำเร็จ
+deactivate C
+UI --> U : แถวนั้นหายจากรายการรอยืนยัน
+@enduml

@@ -1,0 +1,177 @@
+@startuml cd-01-domain
+!include _style.iuml
+skinparam linetype ortho
+hide circle
+title Class Diagram — แบบจำลองโดเมนของระบบ (Domain Model)
+
+enum Role {
+  ADMIN
+  COMMITTEE
+}
+enum MemberStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+enum RegistrationStatus {
+  REGISTERED
+  CANCELLED
+  ATTENDED
+}
+
+class AdminUser {
+  - id : int
+  - username : String
+  - passwordHash : String
+  - fullName : String
+  - role : Role
+  - isActive : boolean
+  + login(username, password) : Session
+  + hasRole(role : Role) : boolean
+}
+
+class Member {
+  - id : int
+  - studentId : String
+  - memberNo : String
+  - fullName : String
+  - department : String
+  - generation : String
+  - graduationYear : int
+  - occupation : String
+  - workplace : String
+  - status : MemberStatus
+  - privacy : PrivacySetting
+  + register() : void
+  + updateProfile(data) : void
+  + verify(by : AdminUser) : void
+  + reject(by : AdminUser, reason : String) : void
+  + publicProfile() : Map
+}
+
+class PrivacySetting <<value object>> {
+  - showPhone : boolean
+  - showEmail : boolean
+  - showWorkplace : boolean
+  - showOccupation : boolean
+}
+
+abstract class Content {
+  # id : int
+  # title : String
+  # excerpt : String
+  # body : String
+  # imagePath : String
+  # itemDate : Date
+}
+class News {
+  - category : String
+  - featured : boolean
+  - views : int
+}
+class Event {
+  - endDate : Date
+  - eventTime : String
+  - location : String
+  - registrationOpen : boolean
+  - capacity : int
+  - registrationDeadline : Date
+  + seatsLeft() : int
+  + canRegister(m : Member) : boolean
+}
+class Scholarship {
+  - amount : String
+  - eligibility : String
+  - applicationUrl : String
+  + isOpen() : boolean
+}
+
+class EventRegistration {
+  - id : int
+  - status : RegistrationStatus
+  - note : String
+  - registeredAt : DateTime
+  + cancel() : void
+}
+
+class GalleryAlbum {
+  - id : int
+  - title : String
+  - albumDate : Date
+  + addPhoto(path, caption) : GalleryPhoto
+}
+class GalleryPhoto {
+  - id : int
+  - imagePath : String
+  - caption : String
+}
+
+class NotableAlumni {
+  - name : String
+  - role : String
+  - awardYear : int
+}
+class CommitteeMember {
+  - fullName : String
+  - position : String
+  - term : String
+  - isCurrent : boolean
+}
+class JobPost {
+  - title : String
+  - company : String
+  - jobType : String
+  - deadline : Date
+  + isOpen() : boolean
+}
+
+class ChatbotFAQ {
+  - question : String
+  - answer : String
+  - keywords : String
+  - linkUrl : String
+  - isActive : boolean
+}
+class ChatSession {
+  - sessionKey : UUID
+  - startedAt : DateTime
+}
+class ChatMessage {
+  - role : String
+  - message : String
+  - isFallback : boolean
+  - outOfScope : boolean
+  - latencyMs : int
+}
+class ChatService <<control>> {
+  + answer(question, history, member?) : ChatReply
+  - retrieveContext(question) : String
+  - buildPrompt(context, member?) : String
+}
+interface GeminiClient <<external>> {
+  + generateContent(prompt, history) : String
+}
+
+Content <|-- News
+Content <|-- Event
+Content <|-- Scholarship
+
+Member *-- "1" PrivacySetting
+Member "0..*" --> "0..1" AdminUser : verifiedBy
+Member "1" -- "0..*" EventRegistration
+Event "1" -- "0..*" EventRegistration
+Event "0..1" -- "0..*" GalleryAlbum
+GalleryAlbum "1" *-- "0..*" GalleryPhoto
+NotableAlumni "0..*" --> "0..1" Member
+CommitteeMember "0..*" --> "0..1" Member
+ChatSession "0..*" --> "0..1" Member : owner
+ChatSession "1" *-- "0..*" ChatMessage
+ChatService ..> ChatbotFAQ : <<use>>
+ChatService ..> Content : <<use>>
+ChatService ..> ChatSession : <<create>>
+ChatService ..> GeminiClient : <<call>>
+AdminUser "1" -- "0..*" JobPost : posts >
+Member ..> MemberStatus
+AdminUser ..> Role
+EventRegistration ..> RegistrationStatus
+@enduml

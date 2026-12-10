@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><title>แชตบอต</title>
+<script src="../../tools/mockup-kit/kit.js"></script></head>
+<body class="bg-surface-subtle text-on-surface">
+<div class="flex min-h-screen"><div data-admin-sidebar="/admin/chatbot"></div>
+<main class="flex-1 p-8">
+  <h1 class="font-heading text-2xl font-bold">แชตบอต: ฐานความรู้และประวัติการสนทนา</h1>
+  <p class="text-sm text-on-surface-variant mb-4">คำถาม-คำตอบในฐานความรู้จะถูกค้นและส่งประกอบคำถามไปยัง Gemini เพื่อให้ตอบตรงกับข้อมูลจริงของสมาคม</p>
+  <div class="flex gap-6 border-b border-border-light mb-5 text-sm">
+    <a class="pb-3 border-b-2 border-primary text-primary font-bold">ฐานความรู้ (FAQ)</a><a class="pb-3 text-on-surface-variant">ประวัติการสนทนา</a><a class="pb-3 text-on-surface-variant">สถิติ</a>
+  </div>
+  <div class="grid grid-cols-[1fr_420px] gap-4">
+    <div class="bg-white rounded-2xl border border-border-light overflow-hidden">
+      <div class="p-4 flex gap-3 border-b border-border-light text-sm"><div class="flex items-center gap-2 border border-outline-variant rounded-lg px-3 flex-1"><span class="material-symbols-outlined text-outline">search</span><input class="outline-none py-2 flex-1" placeholder="ค้นหาคำถาม"></div><select class="border border-outline-variant rounded-lg px-3 bg-white"><option>หมวด: ทั้งหมด</option></select><button class="px-4 rounded-lg bg-primary text-white font-semibold">+ เพิ่ม FAQ</button></div>
+      <table class="w-full text-sm"><thead class="bg-surface-container-low text-left text-on-surface-variant"><tr><th class="p-4">คำถาม</th><th>หมวด</th><th>ลิงก์</th><th>ใช้งาน</th></tr></thead><tbody id="rows" class="divide-y divide-border-light"></tbody></table>
+    </div>
+    <section class="bg-white rounded-2xl border border-border-light p-5 text-sm h-fit">
+      <h2 class="font-bold mb-3">แก้ไข FAQ</h2>
+      <label class="block">คำถาม <b class="text-error">*</b><input class="mt-1 w-full border border-outline-variant rounded-lg px-3 py-2" value="สมัครสมาชิกสมาคมต้องทำอย่างไร"></label>
+      <label class="block mt-3">คำตอบ <b class="text-error">*</b><textarea class="mt-1 w-full border border-outline-variant rounded-lg px-3 py-2 h-28">สมัครได้ที่หน้า "สมัครสมาชิก" บนเว็บไซต์ โดยใช้รหัสนักศึกษา จากนั้นคณะกรรมการจะตรวจสอบและยืนยันสถานะภายใน 3–5 วันทำการ</textarea></label>
+      <div class="grid grid-cols-2 gap-3 mt-3"><label>หมวด<select class="mt-1 w-full border border-outline-variant rounded-lg px-3 py-2 bg-white"><option>สมัครสมาชิก</option></select></label><label>ลิงก์ที่แนบ<input class="mt-1 w-full border border-outline-variant rounded-lg px-3 py-2" value="/register"></label></div>
+      <label class="block mt-3">คำค้นเพิ่มเติม (คั่นด้วย ,)<input class="mt-1 w-full border border-outline-variant rounded-lg px-3 py-2" value="สมัคร, สมาชิก, ลงทะเบียนสมาชิก, เป็นสมาชิก"></label>
+      <div class="flex items-center justify-between mt-4"><span>เปิดใช้งาน</span><span class="w-11 h-6 rounded-full bg-primary relative"><i class="absolute top-0.5 right-0.5 h-5 w-5 rounded-full bg-white"></i></span></div>
+      <div class="flex gap-2 mt-5"><button class="flex-1 border border-outline-variant rounded-lg py-2">ทดสอบถามแชตบอต</button><button class="flex-1 bg-primary text-white rounded-lg py-2 font-semibold">บันทึก</button></div>
+    </section>
+  </div>
+
+  <h2 class="font-bold mt-8 mb-3">ตัวอย่างแท็บ "ประวัติการสนทนา"</h2>
+  <div class="grid grid-cols-[360px_1fr] gap-4">
+    <div class="bg-white rounded-2xl border border-border-light divide-y divide-border-light text-sm" id="sess"></div>
+    <div class="bg-white rounded-2xl border border-border-light p-5 flex flex-col gap-3 text-sm">
+      <div class="self-end max-w-[70%] bg-primary text-white rounded-2xl rounded-br-sm px-4 py-2">งานคืนสู่เหย้าปีนี้จัดวันไหน</div>
+      <div class="self-start max-w-[70%] bg-surface-container-low rounded-2xl rounded-bl-sm px-4 py-2">งานคืนสู่เหย้า ครุศาสตร์อุตสาหกรรม 2570 จัดวันเสาร์ที่ 23 ม.ค. 2570 เวลา 17:00–21:00 น. ที่ลานอาคาร 44 ครับ<div class="text-xs text-on-surface-variant mt-1">2.1 วินาที · อ้างอิง: กิจกรรม #12</div></div>
+      <div class="self-end max-w-[70%] bg-primary text-white rounded-2xl rounded-br-sm px-4 py-2">ช่วยเขียนการบ้านเขียนโปรแกรมให้หน่อย</div>
+      <div class="self-start max-w-[70%] bg-surface-container-low rounded-2xl rounded-bl-sm px-4 py-2">ขออภัยครับ ผมตอบได้เฉพาะเรื่องของสมาคมศิษย์เก่า…<div class="text-xs mt-1"><span class="px-2 py-0.5 rounded-full bg-yellow-50 text-secondary font-semibold">นอกขอบเขต</span></div></div>
+    </div>
+  </div>
+</main></div>
+<script>
+  document.getElementById("rows").innerHTML=[["สมัครสมาชิกสมาคมต้องทำอย่างไร","สมัครสมาชิก","/register",1],["ค่าสมัครสมาชิกเท่าไร","สมัครสมาชิก","/about",1],["ลงทะเบียนกิจกรรมอย่างไร","กิจกรรม","/events",1],["ทุนการศึกษาเปิดรับเมื่อไร","ทุนการศึกษา","/scholarships",1],["ติดต่อสมาคมได้ทางไหน","ติดต่อ","/contact",1],["ลืมรหัสผ่านทำอย่างไร","บัญชีผู้ใช้","/contact",0]]
+   .map(r=>`<tr class="${r[0]==="สมัครสมาชิกสมาคมต้องทำอย่างไร"?"bg-green-50/60":""}"><td class="p-4">${r[0]}</td><td>${r[1]}</td><td class="font-mono text-xs text-primary">${r[2]}</td><td>${r[3]?'<span class="text-primary">เปิด</span>':'<span class="text-outline">ปิด</span>'}</td></tr>`).join("");
+  document.getElementById("sess").innerHTML=[["บุคคลทั่วไป","งานคืนสู่เหย้าปีนี้จัดวันไหน","10:42",true,1],["สมชาย ใจดี (สมาชิก)","สถานะสมาชิกของผมเป็นอย่างไร","10:15",false,0],["บุคคลทั่วไป","ทุนการศึกษามีกี่ประเภท","09:58",false,0],["บุคคลทั่วไป","สมัครสมาชิกยังไง","09:30",false,0]]
+   .map(([u,q,t,a,o])=>`<div class="p-4 ${a?"bg-green-50/60":""}"><div class="flex justify-between"><b>${u}</b><span class="text-xs text-on-surface-variant">${t}</span></div><p class="text-on-surface-variant truncate">${q}</p>${a?'<span class="text-xs text-secondary">มีคำถามนอกขอบเขต 1 ข้อ</span>':""}</div>`).join("");
+</script>
+</body></html>

@@ -1,0 +1,7 @@
+# เครื่องมือที่ดาวน์โหลดใหม่ได้ (ดู README หัวข้อเครื่องมือ) — ไม่เก็บใน git เพราะไฟล์ใหญ่
+tools/node_modules/
+tools/graphviz/
+tools/plantuml.jar
+# ภาพหน้าจริงที่มีรูป/ชื่อบุคคลจริงจากฐานข้อมูลทดสอบ — เก็บไว้ในเครื่องเท่านั้น (repo เป็น public)
+03-ui-user/existing/user-00-home-*.png
+03-ui-user/existing/user-13-notable-alumni-*.png

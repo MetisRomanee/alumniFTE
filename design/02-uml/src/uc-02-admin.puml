@@ -1,0 +1,50 @@
+@startuml uc-02-admin
+!include _style.iuml
+title Use Case Diagram — ระบบสำหรับคณะกรรมการสมาคมและผู้ดูแลระบบ (ขอบเขต 5.2)
+left to right direction
+
+actor "คณะกรรมการสมาคม\n(Committee)" as Committee
+actor "ผู้ดูแลระบบ\n(Administrator)" as Admin
+
+rectangle "ระบบหลังบ้าน (Back Office)" {
+  usecase "UC-09\nเข้าสู่ระบบ" as UC09
+  usecase "UC-21\nจัดการข้อมูลทั่วไปของสมาคม" as UC21
+  usecase "UC-22\nตรวจสอบและยืนยันสถานะสมาชิก" as UC22
+  usecase "UC-23\nจัดการทะเบียนศิษย์เก่า" as UC23
+  usecase "UC-24\nส่งออกข้อมูลเป็นไฟล์ Excel" as UC24
+  usecase "UC-25\nจัดการข่าวสารและประกาศ" as UC25
+  usecase "UC-26\nจัดการกิจกรรม" as UC26
+  usecase "UC-26.1\nตรวจสอบรายชื่อผู้ลงทะเบียน" as UC261
+  usecase "UC-27\nจัดการทุนการศึกษา" as UC27
+  usecase "UC-28\nจัดการคลังภาพกิจกรรม" as UC28
+  usecase "UC-30\nดูรายงานและสถิติ" as UC30
+  usecase "UC-31\nจัดการศิษย์เก่าดีเด่น\nและคณะกรรมการ" as UC31
+  usecase "UC-32\nจัดการประกาศรับสมัครงาน" as UC32
+  usecase "UC-33\nจัดการฐานความรู้แชตบอต\nและดูประวัติสนทนา" as UC33
+  usecase "UC-29\nจัดการบัญชีผู้ใช้\nและกำหนดสิทธิ์" as UC29
+}
+
+Committee -- UC09
+Committee -- UC21
+Committee -- UC22
+Committee -- UC23
+Committee -- UC25
+Committee -- UC26
+Committee -- UC27
+Committee -- UC28
+Committee -- UC30
+Committee -- UC31
+Committee -- UC32
+Committee -- UC33
+Admin -- UC29
+Committee <|-right- Admin
+
+UC24 .> UC23 : <<extend>>
+UC261 .> UC26 : <<extend>>
+
+note right of Admin
+  สืบทอดทุก Use Case ของคณะกรรมการ
+  (Actor Generalization)
+  และมีสิทธิ์ UC-29 เพิ่มเติม
+end note
+@enduml

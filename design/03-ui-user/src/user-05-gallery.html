@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><title>คลังภาพกิจกรรม</title>
+<script src="../../tools/mockup-kit/kit.js"></script></head>
+<body class="bg-surface text-on-surface">
+<div data-user-nav="/gallery"></div>
+<header class="bg-primary-container text-white"><div class="max-w-[1280px] mx-auto px-6 py-10">
+  <p class="text-sm text-on-primary-container">หน้าแรก / คลังภาพ</p>
+  <h1 class="font-heading text-3xl md:text-4xl font-bold mt-2">คลังภาพกิจกรรม</h1>
+  <p class="mt-2 text-white/85">ภาพบรรยากาศกิจกรรมของสมาคมศิษย์เก่าคณะครุศาสตร์อุตสาหกรรม</p>
+</div></header>
+
+<main class="max-w-[1280px] mx-auto px-4 md:px-6 py-8">
+  <div class="flex flex-wrap items-center gap-3 mb-6">
+    <div class="flex items-center gap-2 bg-white border border-outline-variant rounded-lg px-3 py-2 w-full sm:w-80"><span class="material-symbols-outlined text-outline">search</span><input class="outline-none text-sm flex-1" placeholder="ค้นหาอัลบั้ม"></div>
+    <select class="border border-outline-variant rounded-lg px-3 py-2 text-sm bg-white"><option>ทุกปี</option></select>
+  </div>
+  <div id="albums" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+
+  <!-- ตัวอย่างการเปิดดูภาพในอัลบั้ม -->
+  <h2 class="font-heading text-xl font-bold mt-12 mb-1">ตัวอย่างหน้าอัลบั้ม: งานคืนสู่เหย้า 2569</h2>
+  <p class="text-sm text-on-surface-variant mb-4">24 ม.ค. 2569 · 48 ภาพ · คลิกภาพเพื่อดูขนาดใหญ่ (Lightbox)</p>
+  <div class="grid grid-cols-3 md:grid-cols-6 gap-2" id="photos"></div>
+  <div class="mt-6 rounded-2xl bg-black/90 p-4 md:p-8 flex items-center gap-4 text-white">
+    <span class="material-symbols-outlined text-4xl">chevron_left</span>
+    <div class="flex-1"><div class="aspect-[16/9] rounded-lg bg-gradient-to-br from-primary-container to-primary flex items-center justify-center"><span class="material-symbols-outlined text-7xl text-white/60">image</span></div>
+      <p class="text-center text-sm mt-3">ภาพที่ 7 / 48 — ศิษย์เก่ารุ่น 40 ถ่ายภาพร่วมกับคณาจารย์</p></div>
+    <span class="material-symbols-outlined text-4xl">chevron_right</span>
+  </div>
+</main>
+<div data-user-footer></div>
+<script>
+  const A = [["งานคืนสู่เหย้า 2569","24 ม.ค. 2569",48,"celebration"],["ประชุมใหญ่สามัญประจำปี 2569","10 ม.ค. 2569",22,"groups"],["พิธีมอบทุนการศึกษา 2568","28 พ.ย. 2568",35,"school"],["อบรมครูช่าง: PLC เบื้องต้น","15 ต.ค. 2568",30,"precision_manufacturing"],
+             ["กีฬาสัมพันธ์ศิษย์เก่า","20 ก.ย. 2568",64,"sports_soccer"],["ไหว้ครูคณะ 2568","3 ก.ค. 2568",41,"volunteer_activism"],["ศึกษาดูงานสถานประกอบการ","18 มิ.ย. 2568",27,"factory"],["ปฐมนิเทศนักศึกษาใหม่","5 มิ.ย. 2568",19,"waving_hand"]];
+  document.getElementById("albums").innerHTML = A.map(([t,d,n,i],k)=>`<article class="bg-white rounded-2xl overflow-hidden border border-border-light shadow-sm">
+    <div class="aspect-[4/3] ${k%2?"bg-gradient-to-br from-secondary-container to-yellow-200":"bg-gradient-to-br from-primary to-primary-container"} flex items-center justify-center relative">
+      <span class="material-symbols-outlined text-6xl ${k%2?"text-secondary":"text-white/70"}">${i}</span>
+      <span class="absolute bottom-2 right-2 text-xs bg-black/60 text-white rounded-full px-2 py-0.5 flex items-center gap-1"><span class="material-symbols-outlined text-sm">photo_library</span>${n}</span></div>
+    <div class="p-4"><h3 class="font-semibold leading-snug">${t}</h3><p class="text-xs text-on-surface-variant mt-1">${d}</p></div></article>`).join("");
+  document.getElementById("photos").innerHTML = Array.from({length:12},(_,k)=>`<div class="aspect-square rounded-lg ${k===6?"ring-4 ring-secondary-container":""} bg-gradient-to-br ${k%3===0?"from-primary to-primary-container":k%3===1?"from-surface-container-high to-outline-variant":"from-secondary-container to-yellow-100"} flex items-center justify-center"><span class="material-symbols-outlined text-white/70">image</span></div>`).join("");
+</script>
+</body></html>

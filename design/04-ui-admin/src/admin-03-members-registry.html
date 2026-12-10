@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><title>ทะเบียนศิษย์เก่า</title>
+<script src="../../tools/mockup-kit/kit.js"></script></head>
+<body class="bg-surface-subtle text-on-surface">
+<div class="flex min-h-screen"><div data-admin-sidebar="/admin/members"></div>
+<main class="flex-1 p-8">
+  <div class="flex items-center justify-between mb-6">
+    <div><h1 class="font-heading text-2xl font-bold">ทะเบียนศิษย์เก่า</h1><p class="text-sm text-on-surface-variant">เพิ่ม ลบ แก้ไข ค้นหา และส่งออกข้อมูลเป็นไฟล์ Excel</p></div>
+    <div class="flex gap-2">
+      <button class="flex items-center gap-1 px-4 py-2 rounded-lg border border-primary text-primary text-sm font-semibold bg-white"><span class="material-symbols-outlined text-xl">download</span>ส่งออก Excel (.xlsx)</button>
+      <button class="flex items-center gap-1 px-4 py-2 rounded-lg bg-primary text-white text-sm font-semibold"><span class="material-symbols-outlined text-xl">person_add</span>เพิ่มศิษย์เก่า</button>
+    </div>
+  </div>
+  <div class="bg-white rounded-2xl border border-border-light p-4 grid grid-cols-[2fr_1fr_1.4fr_1fr_1fr] gap-3 text-sm mb-4">
+    <div class="flex items-center gap-2 border border-outline-variant rounded-lg px-3"><span class="material-symbols-outlined text-outline">search</span><input class="outline-none py-2 flex-1" placeholder="ชื่อ / รหัสนักศึกษา / ที่ทำงาน"></div>
+    <select class="border border-outline-variant rounded-lg px-3 bg-white"><option>รุ่น: ทั้งหมด</option></select>
+    <select class="border border-outline-variant rounded-lg px-3 bg-white"><option>ภาควิชา: ทั้งหมด</option></select>
+    <select class="border border-outline-variant rounded-lg px-3 bg-white"><option>สถานะ: ทั้งหมด</option></select>
+    <select class="border border-outline-variant rounded-lg px-3 bg-white"><option>ปีที่จบ: ทั้งหมด</option></select>
+  </div>
+  <div class="bg-white rounded-2xl border border-border-light overflow-hidden">
+    <table class="w-full text-sm">
+      <thead class="bg-surface-container-low text-left text-on-surface-variant"><tr><th class="p-4">เลขทะเบียน</th><th>ชื่อ-นามสกุล</th><th>ภาควิชา</th><th>รุ่น</th><th>อาชีพ / ที่ทำงาน</th><th>สถานะ</th><th class="text-right pr-4">จัดการ</th></tr></thead>
+      <tbody id="rows" class="divide-y divide-border-light"></tbody>
+    </table>
+    <div class="flex items-center justify-between p-4 text-sm text-on-surface-variant border-t border-border-light"><span>แสดง 1–8 จาก 412 รายการ</span>
+      <div class="flex gap-1"><span class="h-8 w-8 rounded bg-primary text-white flex items-center justify-center">1</span><span class="h-8 w-8 rounded border flex items-center justify-center">2</span><span class="h-8 w-8 rounded border flex items-center justify-center">3</span><span class="px-2 flex items-center">…</span><span class="h-8 w-8 rounded border flex items-center justify-center">52</span></div></div>
+  </div>
+</main></div>
+<script>
+  const S={v:["ยืนยันแล้ว","bg-green-50 text-primary"],p:["รอยืนยัน","bg-yellow-50 text-secondary"],r:["ไม่ผ่าน","bg-error-container text-error"]};
+  const R=[["FTE-2570-0042","สมชาย ใจดี","คอมพิวเตอร์ศึกษา","45","ครู/อาจารย์ · วิทยาลัยเทคนิค (ตัวอย่าง)","v"],["FTE-2570-0041","กิตติ (นามสมมติ)","คอมพิวเตอร์ศึกษา","45","ครู/อาจารย์ · โรงเรียน (ตัวอย่าง)","v"],["—","นภา (นามสมมติ)","ครุศาสตร์ไฟฟ้า","47","วิศวกร · บริษัท (ตัวอย่าง)","p"],["FTE-2569-0310","วราภรณ์ (นามสมมติ)","คอมพิวเตอร์ศึกษา","48","ครู/อาจารย์ · โรงเรียน (ตัวอย่าง)","v"],["—","ธนพล (นามสมมติ)","ครุศาสตร์โยธา","44","ข้าราชการ","r"],["FTE-2569-0288","ประเสริฐ (นามสมมติ)","ครุศาสตร์เครื่องกล","42","ธุรกิจส่วนตัว","v"],["FTE-2569-0275","อรุณี (นามสมมติ)","คอมพิวเตอร์ศึกษา","49","พนักงานบริษัทเอกชน","v"],["FTE-2569-0201","มานะ (นามสมมติ)","ครุศาสตร์ไฟฟ้า","40","ครู/อาจารย์ · วิทยาลัย (ตัวอย่าง)","v"]];
+  document.getElementById("rows").innerHTML=R.map(r=>`<tr><td class="p-4 font-mono text-xs">${r[0]}</td><td class="font-medium">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="text-on-surface-variant">${r[4]}</td><td><span class="px-2 py-0.5 rounded-full text-xs font-semibold ${S[r[5]][1]}">${S[r[5]][0]}</span></td>
+    <td class="text-right pr-4"><span class="material-symbols-outlined text-on-surface-variant">edit</span> <span class="material-symbols-outlined text-error">delete</span></td></tr>`).join("");
+</script>
+</body></html>

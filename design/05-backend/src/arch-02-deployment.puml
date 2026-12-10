@@ -1,0 +1,38 @@
+@startuml arch-02-deployment
+!include ../../02-uml/src/_style.iuml
+skinparam NodeBackgroundColor #F4F8F5
+skinparam ArtifactBackgroundColor #FFFFFF
+title Deployment Diagram — การติดตั้งระบบบนเซิร์ฟเวอร์จริง
+
+node "อุปกรณ์ผู้ใช้\n<<device>>" as Client {
+  node "Web Browser\n(Desktop / Mobile)" {
+    artifact "HTML / CSS (Tailwind) / JS"
+  }
+}
+
+node "Application Server\n<<Linux VM>>" as Server {
+  node "Nginx\n<<reverse proxy>>" as Nginx {
+    artifact "TLS Certificate\n(HTTPS :443)"
+  }
+  node "Node.js 20 LTS\n<<runtime>>" as Node {
+    artifact "alumni-fte-web\n(next start, จัดการด้วย PM2)" as App
+    artifact ".env\n(DB_*, SESSION_SECRET,\nGEMINI_API_KEY)" as Env
+  }
+  folder "public/uploads" as Up
+}
+
+node "Database Server\n<<อาจอยู่เครื่องเดียวกัน>>" as DBS {
+  database "MySQL 8 / MariaDB 10.4+\nalumni_fte (utf8mb4)" as DB
+}
+
+cloud "Google Cloud" {
+  node "Gemini API\n(generativelanguage.googleapis.com)" as Gem
+}
+
+Client -- Nginx : HTTPS 443
+Nginx -- App : HTTP 3000 (localhost)
+App -- DB : TCP 3306
+App -- Gem : HTTPS 443
+App ..> Env : อ่านค่าตั้งค่า
+App ..> Up : อ่าน/เขียนไฟล์
+@enduml

@@ -1,0 +1,211 @@
+@startuml er-diagram
+!include ../../02-uml/src/_style.iuml
+skinparam linetype ortho
+skinparam nodesep 60
+skinparam ranksep 70
+hide circle
+hide methods
+title ER Diagram (Crow's Foot) — ฐานข้อมูล alumni_fte v2
+
+entity "admin_users\nบัญชีเจ้าหน้าที่" as admin_users {
+  * **id** : INT <<PK>>
+  --
+  * username : VARCHAR(100) <<UQ>>
+  * password_hash : VARCHAR(255)
+  * full_name : VARCHAR(200)
+  email : VARCHAR(255)
+  * role : ENUM(admin, committee)
+  * is_active : TINYINT(1)
+  last_login_at : DATETIME
+  created_at / updated_at : TIMESTAMP
+}
+
+entity "members\nสมาชิกศิษย์เก่า" as members {
+  * **id** : INT <<PK>>
+  --
+  * student_id : VARCHAR(20) <<UQ>>
+  member_no : VARCHAR(20) <<UQ>>
+  * full_name : VARCHAR(200)
+  department : VARCHAR(100)
+  generation : VARCHAR(20)
+  graduation_year : SMALLINT
+  phone / email / line_id
+  occupation / workplace
+  profile_image : VARCHAR(500)
+  * password_hash : VARCHAR(255)
+  * status : ENUM(pending, verified, rejected)
+  reject_reason : VARCHAR(500)
+  verified_by : INT <<FK>>
+  verified_at : DATETIME
+  * show_phone / show_email : TINYINT(1)
+  * show_workplace / show_occupation : TINYINT(1)
+  pdpa_consent_at : DATETIME
+  created_at / updated_at : TIMESTAMP
+}
+
+entity "contents\nข่าว / กิจกรรม / ทุน" as contents {
+  * **id** : INT <<PK>>
+  --
+  * type : ENUM(news, event, scholarship)
+  * title : VARCHAR(255)
+  * excerpt : TEXT
+  content : TEXT
+  category / tag : VARCHAR(100)
+  * featured : TINYINT(1)
+  * views : INT
+  item_date / end_date : DATE
+  event_time : VARCHAR(50)
+  location : VARCHAR(255)
+  * registration_open : TINYINT(1)
+  capacity : INT
+  registration_deadline : DATE
+  amount : VARCHAR(255)
+  eligibility : TEXT
+  application_url / image_path : VARCHAR(500)
+  * sort_order : INT
+  created_by : INT <<FK>>
+  created_at / updated_at : TIMESTAMP
+}
+
+entity "event_registrations\nการลงทะเบียนกิจกรรม" as event_registrations {
+  * **id** : INT <<PK>>
+  --
+  * content_id : INT <<FK>>
+  * member_id : INT <<FK>>
+  * status : ENUM(registered, cancelled, attended)
+  note : VARCHAR(500)
+  registered_at / updated_at : TIMESTAMP
+  ..
+  UQ (content_id, member_id)
+}
+
+entity "gallery_albums\nอัลบั้มภาพ" as gallery_albums {
+  * **id** : INT <<PK>>
+  --
+  * title : VARCHAR(255)
+  description : TEXT
+  album_date : DATE
+  content_id : INT <<FK>>
+  cover_image : VARCHAR(500)
+  * sort_order : INT
+  created_by : INT <<FK>>
+  created_at / updated_at : TIMESTAMP
+}
+
+entity "gallery_photos\nภาพในอัลบั้ม" as gallery_photos {
+  * **id** : INT <<PK>>
+  --
+  * album_id : INT <<FK>>
+  * image_path : VARCHAR(500)
+  caption : VARCHAR(255)
+  * sort_order : INT
+  created_at : TIMESTAMP
+}
+
+entity "notable_alumni\nศิษย์เก่าดีเด่น" as notable_alumni {
+  * **id** : INT <<PK>>
+  --
+  * name / role : VARCHAR(255)
+  * description : TEXT
+  image_path : VARCHAR(500)
+  graduation_year : VARCHAR(20)
+  award_year : SMALLINT
+  member_id : INT <<FK>>
+  * sort_order : INT
+}
+
+entity "committee_members\nคณะกรรมการสมาคม" as committee_members {
+  * **id** : INT <<PK>>
+  --
+  * full_name : VARCHAR(200)
+  * position : VARCHAR(150)
+  * term : VARCHAR(50)
+  image_path : VARCHAR(500)
+  phone / email
+  member_id : INT <<FK>>
+  * sort_order : INT
+  * is_current : TINYINT(1)
+}
+
+entity "job_posts\nประกาศรับสมัครงาน" as job_posts {
+  * **id** : INT <<PK>>
+  --
+  * title / company : VARCHAR(255)
+  location : VARCHAR(255)
+  * job_type : ENUM(...)
+  * description : TEXT
+  qualification : TEXT
+  salary : VARCHAR(100)
+  apply_url / contact
+  deadline : DATE
+  * is_published : TINYINT(1)
+  created_by : INT <<FK>>
+}
+
+entity "chatbot_faqs\nฐานความรู้แชตบอต" as chatbot_faqs {
+  * **id** : INT <<PK>>
+  --
+  * question : VARCHAR(500)
+  * answer : TEXT
+  category : VARCHAR(100)
+  keywords : VARCHAR(500)
+  link_url : VARCHAR(500)
+  * is_active : TINYINT(1)
+  * sort_order : INT
+  updated_by : INT <<FK>>
+}
+
+entity "chat_sessions\nห้องสนทนา" as chat_sessions {
+  * **id** : INT <<PK>>
+  --
+  * session_key : CHAR(36) <<UQ>>
+  member_id : INT <<FK>>
+  started_at / last_active : TIMESTAMP
+}
+
+entity "chat_messages\nข้อความสนทนา" as chat_messages {
+  * **id** : BIGINT <<PK>>
+  --
+  * session_id : INT <<FK>>
+  * role : ENUM(user, assistant)
+  * message : TEXT
+  * is_fallback / out_of_scope : TINYINT(1)
+  latency_ms : INT
+  created_at : TIMESTAMP
+}
+
+entity "pages_content\nเนื้อหาหน้าสมาคม" as pages_content {
+  * **id** : INT <<PK>>
+  --
+  * slug : VARCHAR(100) <<UQ>>
+  * title : VARCHAR(255)
+  * body : TEXT
+}
+
+entity "contact_info\nข้อมูลติดต่อ (1 แถว)" as contact_info {
+  * **id** : INT <<PK>> = 1
+  --
+  address : TEXT
+  phone / email
+  facebook_url / line_url
+  map_embed_url : VARCHAR(1000)
+}
+
+admin_users |o--o{ members : ยืนยัน >
+admin_users |o--o{ contents : สร้าง >
+admin_users |o--o{ gallery_albums : สร้าง >
+admin_users |o--o{ job_posts : ประกาศ >
+admin_users |o--o{ chatbot_faqs : แก้ไข >
+
+members ||--o{ event_registrations : ลงทะเบียน >
+contents ||--o{ event_registrations : มีผู้ลงทะเบียน >
+contents |o--o{ gallery_albums : มีอัลบั้ม >
+gallery_albums ||--o{ gallery_photos : ประกอบด้วย >
+
+members |o--o{ notable_alumni : ได้รับยกย่อง >
+members |o--o{ committee_members : ดำรงตำแหน่ง >
+members |o--o{ chat_sessions : สนทนา >
+chat_sessions ||--o{ chat_messages : ประกอบด้วย >
+
+pages_content -[hidden]- contact_info
+@enduml

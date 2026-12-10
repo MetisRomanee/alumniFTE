@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><title>ยืนยันสมาชิก</title>
+<script src="../../tools/mockup-kit/kit.js"></script></head>
+<body class="bg-surface-subtle text-on-surface">
+<div class="flex min-h-screen"><div data-admin-sidebar="/admin/members/verify"></div>
+<main class="flex-1 p-8 relative">
+  <h1 class="font-heading text-2xl font-bold">ตรวจสอบและยืนยันสถานะสมาชิก</h1>
+  <p class="text-sm text-on-surface-variant mb-6">ตรวจข้อมูลผู้สมัครกับทะเบียนผู้สำเร็จการศึกษาของคณะก่อนกดยืนยัน</p>
+  <div class="flex gap-2 mb-4 text-sm">
+    <span class="px-4 py-2 rounded-full bg-primary text-white">รอยืนยัน (41)</span>
+    <span class="px-4 py-2 rounded-full bg-white border border-outline-variant">ยืนยันแล้ว (365)</span>
+    <span class="px-4 py-2 rounded-full bg-white border border-outline-variant">ไม่ผ่าน (6)</span>
+  </div>
+  <div class="bg-white rounded-2xl border border-border-light overflow-hidden">
+    <table class="w-full text-sm">
+      <thead class="bg-surface-container-low text-left text-on-surface-variant"><tr><th class="p-4">รหัสนักศึกษา</th><th>ชื่อ-นามสกุล</th><th>ภาควิชา</th><th>รุ่น / ปีที่จบ</th><th>สมัครเมื่อ</th><th class="text-right pr-4">การดำเนินการ</th></tr></thead>
+      <tbody id="rows" class="divide-y divide-border-light"></tbody>
+    </table>
+  </div>
+
+  <!-- กล่องปฏิเสธ -->
+  <div class="absolute inset-0 bg-black/40 flex items-start justify-center pt-[510px]">
+    <div class="bg-white rounded-2xl shadow-xl w-[480px] p-6">
+      <div class="flex items-center gap-2"><span class="material-symbols-outlined text-error">cancel</span><h2 class="font-bold text-lg">ปฏิเสธการยืนยันสถานะ</h2></div>
+      <p class="text-sm text-on-surface-variant mt-2">ธนพล (นามสมมติ) · 5302041610xxx · รุ่น 44</p>
+      <label class="block text-sm font-medium mt-4">เหตุผล <b class="text-error">*</b></label>
+      <textarea class="mt-1 w-full border border-outline-variant rounded-lg p-3 text-sm h-24">ไม่พบรายชื่อในทะเบียนผู้สำเร็จการศึกษาปี 2557 กรุณาติดต่อสมาคมพร้อมสำเนาปริญญาบัตร</textarea>
+      <p class="text-xs text-on-surface-variant mt-1">ผู้สมัครจะเห็นเหตุผลนี้ในหน้าโปรไฟล์</p>
+      <div class="flex justify-end gap-2 mt-5"><button class="px-5 py-2 rounded-lg border border-outline-variant text-sm">ยกเลิก</button><button class="px-5 py-2 rounded-lg bg-error text-white text-sm font-semibold">ยืนยันการปฏิเสธ</button></div>
+    </div>
+  </div>
+</main></div>
+<script>
+  const R=[["5502041610xxx","นภา (นามสมมติ)","ครุศาสตร์ไฟฟ้า","47 / 2560","8 ม.ค. 70"],["5302041610xxx","ธนพล (นามสมมติ)","ครุศาสตร์โยธา","44 / 2557","7 ม.ค. 70"],["5702041610xxx","อรุณี (นามสมมติ)","คอมพิวเตอร์ศึกษา","49 / 2562","6 ม.ค. 70"],["5102041610xxx","ประเสริฐ (นามสมมติ)","ครุศาสตร์เครื่องกล","42 / 2555","6 ม.ค. 70"],["5602041610xxx","วราภรณ์ (นามสมมติ)","คอมพิวเตอร์ศึกษา","48 / 2561","5 ม.ค. 70"]];
+  document.getElementById("rows").innerHTML=R.map(r=>`<tr><td class="p-4 font-mono">${r[0]}</td><td class="font-medium">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="text-on-surface-variant">${r[4]}</td>
+    <td class="text-right pr-4 whitespace-nowrap"><button class="px-3 py-1.5 rounded-lg border border-outline-variant">ดูข้อมูล</button> <button class="px-3 py-1.5 rounded-lg bg-primary text-white">ยืนยัน</button> <button class="px-3 py-1.5 rounded-lg border border-error text-error">ปฏิเสธ</button></td></tr>`).join("");
+</script>
+</body></html>

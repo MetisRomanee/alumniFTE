@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><title>คณะกรรมการสมาคม</title>
+<script src="../../tools/mockup-kit/kit.js"></script></head>
+<body class="bg-surface text-on-surface">
+<div data-user-nav="/notable-alumni"></div>
+<header class="bg-primary-container text-white"><div class="max-w-[1280px] mx-auto px-6 py-10">
+  <p class="text-sm text-on-primary-container">หน้าแรก / ศิษย์เก่า / คณะกรรมการสมาคม</p>
+  <h1 class="font-heading text-3xl md:text-4xl font-bold mt-2">ทำเนียบศิษย์เก่าดีเด่นและคณะกรรมการ</h1>
+</div></header>
+
+<main class="max-w-[1280px] mx-auto px-4 md:px-6 py-8">
+  <div class="flex gap-2 border-b border-border-light mb-8 overflow-x-auto">
+    <a class="px-4 py-3 text-on-surface-variant whitespace-nowrap">ศิษย์เก่าดีเด่น</a>
+    <a class="px-4 py-3 border-b-2 border-primary text-primary font-bold whitespace-nowrap">คณะกรรมการสมาคม</a>
+    <a class="px-4 py-3 text-on-surface-variant whitespace-nowrap flex items-center gap-1"><span class="material-symbols-outlined text-base">lock</span>ทำเนียบศิษย์เก่า (สมาชิก)</a>
+  </div>
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+    <h2 class="font-heading text-2xl font-bold">คณะกรรมการสมาคม วาระ 2569–2571</h2>
+    <select class="border border-outline-variant rounded-lg px-3 py-2 text-sm bg-white"><option>วาระ 2569–2571 (ปัจจุบัน)</option></select>
+  </div>
+
+  <!-- นายกสมาคม -->
+  <div class="flex justify-center mb-8">
+    <div class="bg-white rounded-2xl border-2 border-secondary-container shadow p-6 text-center w-72">
+      <div class="h-28 w-28 mx-auto rounded-full bg-gradient-to-br from-primary to-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-6xl text-white/80">person</span></div>
+      <p class="mt-4 font-bold text-lg">ชื่อ-นามสกุล (ตัวอย่าง)</p>
+      <p class="text-primary font-semibold">นายกสมาคม</p>
+      <p class="text-xs text-on-surface-variant mt-1">ศิษย์เก่ารุ่น 20 ภาควิชาครุศาสตร์ไฟฟ้า</p>
+    </div>
+  </div>
+  <div id="board" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5"></div>
+</main>
+<div data-user-footer></div>
+<script>
+  const P = ["อุปนายกคนที่ 1","อุปนายกคนที่ 2","เลขานุการ","เหรัญญิก","ประชาสัมพันธ์","ปฏิคม","นายทะเบียน","กรรมการฝ่ายวิชาการ","กรรมการฝ่ายกิจกรรม","กรรมการกลาง"];
+  document.getElementById("board").innerHTML = P.map((p,i)=>`<div class="bg-white rounded-2xl border border-border-light shadow-sm p-5 text-center">
+    <div class="h-20 w-20 mx-auto rounded-full bg-surface-container flex items-center justify-center"><span class="material-symbols-outlined text-5xl text-outline">person</span></div>
+    <p class="mt-3 font-semibold text-sm">ชื่อ-นามสกุล (ตัวอย่าง)</p><p class="text-primary text-sm font-medium">${p}</p><p class="text-xs text-on-surface-variant mt-1">รุ่น ${25+i}</p></div>`).join("");
+</script>
+</body></html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><title>สมัครสมาชิก</title>
+<script src="../../tools/mockup-kit/kit.js"></script></head>
+<body class="bg-surface text-on-surface">
+<div data-user-nav=""></div>
+<main class="max-w-[760px] mx-auto px-4 md:px-6 py-10">
+  <div class="text-center mb-6">
+    <h1 class="font-heading text-3xl font-bold text-primary">สมัครสมาชิกศิษย์เก่า</h1>
+    <p class="text-on-surface-variant mt-1">หลังสมัคร คณะกรรมการจะตรวจสอบและยืนยันสถานะภายใน 3–5 วันทำการ</p>
+  </div>
+  <!-- ขั้นตอน -->
+  <ol class="flex items-center justify-center gap-2 text-xs md:text-sm mb-8">
+    <li class="flex items-center gap-2 text-primary font-bold"><span class="h-7 w-7 rounded-full bg-primary text-white flex items-center justify-center">1</span>กรอกข้อมูล</li>
+    <li class="w-8 md:w-16 h-px bg-outline-variant"></li>
+    <li class="flex items-center gap-2 text-on-surface-variant"><span class="h-7 w-7 rounded-full border border-outline flex items-center justify-center">2</span>รอยืนยัน</li>
+    <li class="w-8 md:w-16 h-px bg-outline-variant"></li>
+    <li class="flex items-center gap-2 text-on-surface-variant"><span class="h-7 w-7 rounded-full border border-outline flex items-center justify-center">3</span>เป็นสมาชิก</li>
+  </ol>
+  <form class="bg-white rounded-2xl border border-border-light shadow-sm p-6 md:p-8 text-sm">
+    <h2 class="font-bold text-base mb-3">ข้อมูลการศึกษา</h2>
+    <div class="grid md:grid-cols-2 gap-4">
+      <label>รหัสนักศึกษา <b class="text-error">*</b><input class="mt-1 w-full border border-error rounded-lg px-3 py-2.5" value="54020416"><span class="text-xs text-error">รหัสนักศึกษาต้องเป็นตัวเลข 13 หลัก</span></label>
+      <label>ชื่อ-นามสกุล <b class="text-error">*</b><input class="mt-1 w-full border border-outline-variant rounded-lg px-3 py-2.5" value="สมชาย ใจดี"></label>
+      <label>ภาควิชา <b class="text-error">*</b><select class="mt-1 w-full border border-outline-variant rounded-lg px-3 py-2.5 bg-white"><option>ภาควิชาคอมพิวเตอร์ศึกษา</option></select></label>
+      <div class="grid grid-cols-2 gap-3"><label>รุ่น <b class="text-error">*</b><input class="mt-1 w-full border border-outline-variant rounded-lg px-3 py-2.5" value="45"></label><label>ปีที่จบ (พ.ศ.) <b class="text-error">*</b><input class="mt-1 w-full border border-outline-variant rounded-lg px-3 py-2.5" value="2558"></label></div>
+    </div>
+    <h2 class="font-bold text-base mt-6 mb-3">การทำงานและการติดต่อ</h2>
+    <div class="grid md:grid-cols-2 gap-4">
+      <label>อาชีพ<select class="mt-1 w-full border border-outline-variant rounded-lg px-3 py-2.5 bg-white"><option>ครู/อาจารย์</option></select></label>
+      <label>สถานที่ทำงาน<input class="mt-1 w-full border border-outline-variant rounded-lg px-3 py-2.5"></label>
+      <label>เบอร์โทรศัพท์ <b class="text-error">*</b><input class="mt-1 w-full border border-outline-variant rounded-lg px-3 py-2.5"></label>
+      <label>อีเมล <b class="text-error">*</b><input class="mt-1 w-full border border-outline-variant rounded-lg px-3 py-2.5"></label>
+    </div>
+    <h2 class="font-bold text-base mt-6 mb-3">ตั้งรหัสผ่าน</h2>
+    <div class="grid md:grid-cols-2 gap-4">
+      <label>รหัสผ่าน (อย่างน้อย 8 ตัวอักษร) <b class="text-error">*</b><input type="password" class="mt-1 w-full border border-outline-variant rounded-lg px-3 py-2.5" value="xxxxxxxx"></label>
+      <label>ยืนยันรหัสผ่าน <b class="text-error">*</b><input type="password" class="mt-1 w-full border border-outline-variant rounded-lg px-3 py-2.5" value="xxxxxxxx"></label>
+    </div>
+    <div class="mt-6 rounded-xl bg-surface-container-low p-4 flex gap-3">
+      <span class="h-5 w-5 mt-0.5 rounded border bg-primary border-primary inline-flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-white text-sm">check</span></span>
+      <p>ข้าพเจ้ายินยอมให้สมาคมฯ เก็บ ใช้ และเปิดเผยข้อมูลส่วนบุคคลตาม <a class="text-primary underline">นโยบายคุ้มครองข้อมูลส่วนบุคคล</a> เพื่อการติดต่อประสานงานและทำเนียบศิษย์เก่า โดยข้าพเจ้าสามารถกำหนดการเปิดเผยข้อมูลได้ภายหลังในหน้าโปรไฟล์</p>
+    </div>
+    <button class="w-full mt-6 bg-primary text-white rounded-lg py-3 font-semibold text-base">สมัครสมาชิก</button>
+    <p class="text-center mt-4">มีบัญชีอยู่แล้ว? <a class="text-primary font-semibold underline">เข้าสู่ระบบ</a></p>
+  </form>
+</main>
+<div data-user-footer></div>
+</body></html>

@@ -1,0 +1,33 @@
+@startuml sd-01-login
+!include _style.iuml
+title Sequence Diagram — เข้าสู่ระบบ (UC-09)
+autonumber
+
+actor "ศิษย์เก่า" as U
+boundary "หน้าเข้าสู่ระบบ\n(LoginForm)" as UI
+control "loginAction\n(Server Action)" as C
+control "memberAuth\n(lib/memberAuth.js)" as A
+database "MySQL\n(members)" as DB
+
+U -> UI : กรอกรหัสนักศึกษาและรหัสผ่าน แล้วกด "เข้าสู่ระบบ"
+UI -> C : submit(studentId, password)
+activate C
+C -> C : ตรวจรูปแบบข้อมูล
+C -> DB : SELECT id, password_hash, status FROM members\nWHERE student_id = ?
+activate DB
+DB --> C : แถวข้อมูลสมาชิก / ไม่พบ
+deactivate DB
+alt ไม่พบผู้ใช้ หรือ bcrypt.compare() = false
+  C --> UI : error "รหัสนักศึกษาหรือรหัสผ่านไม่ถูกต้อง"
+  UI --> U : แสดงข้อความแจ้งเตือน
+else รหัสผ่านถูกต้อง
+  C -> A : createSession(memberId, role)
+  activate A
+  A -> A : ลงนาม JWT (jose, HS256)
+  A --> C : Set-Cookie (HttpOnly, Secure, SameSite=Lax)
+  deactivate A
+  C --> UI : redirect("/profile")
+  UI --> U : แสดงหน้าโปรไฟล์และสถานะสมาชิก
+end
+deactivate C
+@enduml

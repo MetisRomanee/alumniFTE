@@ -1,0 +1,38 @@
+@startuml uc-03-chatbot
+!include _style.iuml
+title Use Case Diagram — ระบบตอบกลับอัตโนมัติ (ขอบเขต 5.3)
+left to right direction
+
+actor "บุคคลทั่วไป\n(Guest)" as Guest
+actor "ศิษย์เก่า\n(Alumni)" as Alumni
+actor "Gemini API\n<<system>>" as Gemini
+Alumni -|> Guest
+
+rectangle "ระบบตอบกลับอัตโนมัติ (Chatbot)" {
+  usecase "UC-44\nแจ้งปฏิเสธคำถามนอกขอบเขต\nและแนะนำช่องทางติดต่อ" as UC44
+  usecase "UC-45\nแนบลิงก์หน้าเว็บที่เกี่ยวข้อง" as UC45
+  usecase "UC-46\nสอบถามสถานะสมาชิกและ\nการลงทะเบียนของตนเอง" as UC46
+  usecase "UC-41\nสนทนากับแชตบอต" as UC41
+  usecase "UC-42\nค้นข้อมูลที่เกี่ยวข้อง\nจากฐานข้อมูลสมาคม" as UC42
+  usecase "UC-43\nสร้างคำตอบด้วย\nโมเดลภาษา Gemini" as UC43
+  usecase "UC-47\nบันทึกประวัติการสนทนา" as UC47
+}
+
+Guest -- UC41
+UC43 -- Gemini
+
+UC41 ..> UC42 : <<include>>
+UC41 ..> UC43 : <<include>>
+UC41 ..> UC47 : <<include>>
+UC44 ..> UC41 : <<extend>>
+UC45 ..> UC41 : <<extend>>
+UC46 ..> UC41 : <<extend>>
+
+note top of UC46
+  Extension point / เงื่อนไข:
+  UC-44 : คำถามอยู่นอกขอบเขตของสมาคม
+  UC-45 : คำตอบอ้างอิงหน้าเว็บที่มีอยู่จริง
+  UC-46 : ผู้ใช้เป็นศิษย์เก่าที่เข้าสู่ระบบแล้ว
+          และถามเรื่องของตนเอง (ไม่เปิดเผยข้อมูลผู้อื่น)
+end note
+@enduml
