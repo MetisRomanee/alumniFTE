@@ -2,15 +2,15 @@
 
 import { useActionState } from "react";
 
-const initialState = { error: null, values: {} };
-
 // ฟอร์มของระบบสมาชิกศิษย์เก่า (สมัครสมาชิก / เข้าสู่ระบบ) — render ฟิลด์จาก config เหมือน AdminForm
 // แต่หน้าตาเข้ากับหน้าเว็บสาธารณะ และรองรับ 2 คอลัมน์บนจอกว้าง (field.full = กินเต็มแถว)
 // ฟิลด์ที่ required จะมีดอกจันสีแดงต่อท้าย label
 // ค่าเริ่มต้นของแต่ละช่องมาจาก state.values ที่ Server Action คืนกลับมาตอน error
 // เพราะ React 19 รีเซ็ตฟอร์มทุกครั้งหลัง action จบ — ถ้าไม่ทำแบบนี้ผู้ใช้ต้องกรอกใหม่หมด
-export default function MemberForm({ fields, action, submitLabel, pendingLabel, selectPlaceholder }) {
-  const [state, formAction, pending] = useActionState(action, initialState);
+// initialValues = ค่าเริ่มต้นก่อนกดส่งครั้งแรก (หน้าแก้ไขข้อมูลส่วนตัวใช้เติมข้อมูลเดิมของสมาชิก)
+// field.type === "heading" = หัวข้อคั่นกลางฟอร์ม (ไม่ใช่ช่องกรอก), state.success = ข้อความบันทึกสำเร็จ
+export default function MemberForm({ fields, action, submitLabel, pendingLabel, selectPlaceholder, initialValues = {} }) {
+  const [state, formAction, pending] = useActionState(action, { error: null, values: initialValues });
   const values = state?.values ?? {};
 
   const inputClass =
@@ -23,9 +23,20 @@ export default function MemberForm({ fields, action, submitLabel, pendingLabel, 
           {state.error}
         </div>
       )}
+      {state?.success && (
+        <div role="status" className="bg-primary-container/40 text-primary text-sm px-4 py-3 rounded-lg">
+          {state.success}
+        </div>
+      )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-5">
-        {fields.map((field) => (
+        {fields.map((field) =>
+          field.type === "heading" ? (
+            <div key={field.name} className="md:col-span-2 border-t border-border-light pt-5">
+              <h2 className="font-heading text-lg font-bold text-primary">{field.label}</h2>
+              {field.hint && <p className="text-xs text-on-surface-variant mt-1">{field.hint}</p>}
+            </div>
+          ) : (
           <div key={field.name} className={field.full ? "md:col-span-2" : undefined}>
             <label htmlFor={field.name} className="block text-sm font-bold text-on-surface mb-1.5">
               {field.label}
@@ -64,7 +75,8 @@ export default function MemberForm({ fields, action, submitLabel, pendingLabel, 
             )}
             {field.hint && <p className="text-xs text-on-surface-variant mt-1">{field.hint}</p>}
           </div>
-        ))}
+          )
+        )}
       </div>
 
       <button

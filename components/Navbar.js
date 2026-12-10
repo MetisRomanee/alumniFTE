@@ -52,16 +52,17 @@ export default function Navbar({ dict, locale, member }) {
             {member ? (
               <div className="flex items-center gap-3 min-w-0">
                 {/* ชื่อสมาชิกที่ล็อกอินอยู่ — จอมือถือตัดชื่อให้สั้นลงเพื่อไม่ให้ดันปุ่มอื่นตกแถว */}
-                <span
-                  className="flex items-center gap-1.5 text-sm font-medium text-primary min-w-0"
-                  title={member.name}
+                <Link
+                  href="/profile"
+                  className="flex items-center gap-1.5 text-sm font-medium text-primary min-w-0 hover:underline"
+                  title={dict.profile}
                 >
                   <span className="material-symbols-outlined text-2xl shrink-0">account_circle</span>
                   <span className="truncate max-w-[7rem] sm:max-w-[14rem]">
                     <span className="hidden sm:inline">{dict.greeting}, </span>
                     {member.name}
                   </span>
-                </span>
+                </Link>
                 <form action={memberLogoutAction} className="hidden sm:block">
                   <button
                     type="submit"
@@ -84,7 +85,8 @@ export default function Navbar({ dict, locale, member }) {
               aria-label={menuOpen ? dict.closeMenu : dict.openMenu}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((open) => !open)}
-              className="lg:hidden material-symbols-outlined text-on-surface-variant text-3xl"
+              // ล็อกอินเป็นสมาชิกอยู่ → โชว์แฮมเบอร์เกอร์ทุกขนาดจอ เพื่อให้เข้าเมนู "แก้ไขข้อมูลส่วนตัว" ได้แม้บนจอกว้าง
+              className={`${member ? "" : "lg:hidden "}material-symbols-outlined text-on-surface-variant text-3xl`}
             >
               {menuOpen ? "close" : "menu"}
             </button>
@@ -112,9 +114,10 @@ export default function Navbar({ dict, locale, member }) {
         </div>
       </div>
 
-      {/* แผงเมนูมือถือ/แท็บเล็ต: dropdown แนวตั้งที่กางลงมาใต้แถวบนเมื่อกดแฮมเบอร์เกอร์ */}
+      {/* แผงเมนูจากแฮมเบอร์เกอร์: dropdown แนวตั้งที่กางลงมาใต้แถบนำทาง
+          จอแคบกว่า lg = เมนูหน้าเว็บทั้งหมด + เมนูบัญชี; จอ lg+ (เฉพาะตอนล็อกอิน) = เมนูบัญชีอย่างเดียว เพราะแถบเขียวมีเมนูหน้าเว็บอยู่แล้ว */}
       {menuOpen && (
-        <div className="lg:hidden bg-white border-t border-border-light px-gutter py-4 flex flex-col gap-1 max-h-[calc(100vh-4rem)] overflow-y-auto">
+        <div className={`${member ? "" : "lg:hidden "}bg-white border-t border-border-light px-gutter py-4 flex flex-col gap-1 max-h-[calc(100vh-4rem)] overflow-y-auto lg:items-end`}>
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -122,13 +125,25 @@ export default function Navbar({ dict, locale, member }) {
               onClick={() => setMenuOpen(false)}
               className={
                 pathname === link.href
-                  ? "text-sm font-medium text-primary bg-primary-container/40 rounded-lg px-3 py-2.5"
-                  : "text-sm font-medium text-on-surface-variant hover:text-primary rounded-lg px-3 py-2.5 transition-colors"
+                  ? "lg:hidden text-sm font-medium text-primary bg-primary-container/40 rounded-lg px-3 py-2.5"
+                  : "lg:hidden text-sm font-medium text-on-surface-variant hover:text-primary rounded-lg px-3 py-2.5 transition-colors"
               }
             >
               {link.label}
             </Link>
           ))}
+          {member && (
+            <Link
+              href="/profile"
+              onClick={() => setMenuOpen(false)}
+              className={`mt-2 flex items-center gap-2 text-sm font-medium rounded-lg px-3 py-2.5 transition-colors ${
+                pathname === "/profile" ? "text-primary bg-primary-container/40" : "text-on-surface-variant hover:text-primary"
+              }`}
+            >
+              <span className="material-symbols-outlined text-xl">manage_accounts</span>
+              {dict.profile}
+            </Link>
+          )}
           {member ? (
             <form action={memberLogoutAction} className="sm:hidden mt-2">
               <button
